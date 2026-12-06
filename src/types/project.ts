@@ -35,7 +35,7 @@ export const PROJECTS: Project[] = [
         shortDescription: 'Cyber-Realistic Interactive Journal & Player Interface for Virtual Music Influencer',
         fullDescription: 'Production-ready cyber-realistic journal and showcase platform for virtual music influencer Folana Lanez. Built with Next.js 15, custom media player elements, neon branding guidelines, and automated scheduling via Postiz.',
         category: ['Web Design', 'Music AI', 'Cyber Branding'],
-        coverImage: '/images/repubot-logo-v1.png',
+        coverImage: '/images/systems/folanas-journal.webp',
         technologies: [
             { name: 'Next.js', icon: '/icons/nextjs.svg' },
             { name: 'React', icon: '/icons/react.svg' },
@@ -59,7 +59,7 @@ export const PROJECTS: Project[] = [
         shortDescription: 'Open-Source Persistent Memory & State Protocol for Autonomous AI Agents',
         fullDescription: 'The open-source state protocol (MIT) giving AI agents persistent Who, Now, and Log memory slots. Features a TypeScript SDK, CLI commands, and a model context protocol (acmi-mcp) server for cross-agent coordination.',
         category: ['Protocol', 'AI Memory', 'TypeScript SDK'],
-        coverImage: '/placeholders/project-placeholder.svg',
+        coverImage: '/images/systems/logmem-protocol.webp',
         technologies: [
             { name: 'TypeScript', icon: '/icons/typescript.svg' },
             { name: 'Node.js', icon: '/icons/nodejs.svg' },
@@ -82,7 +82,7 @@ export const PROJECTS: Project[] = [
         shortDescription: 'Autonomous AI Creator & Music Influencer Showcase Platform',
         fullDescription: 'Production creator platform hosting automated video generation pipelines, Fanvue subscription automation, content dispatchers, and multi-agent coordination hooks powered by LogMem shared memory.',
         category: ['SaaS', 'AI Video', 'Influencer Tech'],
-        coverImage: '/images/favor-ai-preview.png',
+        coverImage: '/images/systems/agent-fleet.webp',
         technologies: [
             { name: 'Next.js', icon: '/icons/nextjs.svg' },
             { name: 'React', icon: '/icons/react.svg' },
@@ -106,7 +106,7 @@ export const PROJECTS: Project[] = [
         shortDescription: 'Enterprise Voice AI Answering Systems & Multi-Agent Restaurant Tech',
         fullDescription: 'Production deployments of conversational voice AI bots and autonomous multi-agent content generators for local businesses and restaurant networks. Features OpenClaw + VAPI integrations and custom Clerk authentication.',
         category: ['Voice AI', 'Business Tech', 'Agency Work'],
-        coverImage: '/images/mad-ez-media-logo.png',
+        coverImage: '/images/systems/mad-ez-voice-ai.webp',
         technologies: [
             { name: 'VAPI', icon: '/icons/vapi.svg' },
             { name: 'OpenClaw', icon: '/icons/openclaw.svg' },
