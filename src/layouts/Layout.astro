@@ -1,5 +1,6 @@
 ---
 import { ViewTransitions } from 'astro:transitions';
+import Analytics from '@vercel/analytics/astro';
 import ChatWidget from '../components/ChatWidget.tsx';
 import ParticleBackground from '../components/ParticleBackground.astro';
 import WebmasterHead from '../components/WebmasterHead.astro';
@@ -50,6 +51,7 @@ const gtmId = (import.meta.env.PUBLIC_GTM_ID || '').trim();
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<Analytics />
 		
 		<meta name="color-scheme" content="light dark" />
 		<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
