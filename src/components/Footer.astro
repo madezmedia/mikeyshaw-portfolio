@@ -1,10 +1,11 @@
 ---
 /**
- * Site footer — Brand Kit v3 Pushpin Tear Footer.
- * Deep Violet (#1E1640) poster sheet + glossy Ember (#FF6A2B) pushpin ripping
- * away to reveal Lavender Mist (#F3F0FC) paper printed with Ink (#120E24).
+ * Site footer — Brand Kit v3 Starburst Thanks Footer.
+ * Ink (#120E24) stage with Ember (#FF6A2B) lead accent, Plain A pinwheel lockup,
+ * interactive multilingual starburst, hand-lettered single-stroke SVG script,
+ * and Mikey Shaw contact pills.
  */
-import PushpinTearFooter from './ui/pushpin-tear-footer.tsx';
+import StarburstThanksFooter from './ui/starburst-thanks-footer.tsx';
 
 export interface Props {
     copyright?: string;
@@ -12,18 +13,35 @@ export interface Props {
 }
 
 const currentYear = new Date().getFullYear();
-const { copyright = `© ${currentYear} Mikey Shaw` } = Astro.props;
+const defaultNavLinks = [
+    { label: 'Fractional CTO', href: '/fractional' },
+    { label: 'First Shift', href: '/assessment' },
+    { label: 'Agent Fleet', href: '/fleet' },
+    { label: 'Starter Kit', href: '/starter-kit' },
+    { label: 'LogMem', href: 'https://logmem.si' },
+    { label: 'Mad EZ Media', href: 'https://madezmedia.com' },
+    { label: 'Resume', href: '/resume' },
+    { label: 'Book Call', href: '/#book-call' },
+];
+
+const {
+    copyright = `© ${currentYear} Mikey Shaw · Mad EZ Media Partners LLC.`,
+    links,
+} = Astro.props;
+
+const navLinks = links && links.length > 0 ? links : defaultNavLinks;
 ---
 
-<div class="ms-tear-footer-host">
-    <PushpinTearFooter
-        client:only="react"
+<div class="ms-starburst-footer-host">
+    <StarburstThanksFooter
+        client:load
         copyright={copyright}
+        navLinks={navLinks}
     />
 </div>
 
 <style>
-    .ms-tear-footer-host {
+    .ms-starburst-footer-host {
         position: relative;
         z-index: 1;
         width: 100%;
