@@ -157,7 +157,7 @@ const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     id: 'logmem',
     title: 'LogMem Protocol',
     category: 'Open-Source Protocol',
-    image: '/images/ez_influencer_360.png',
+    image: '/images/systems/logmem-protocol.webp',
     tagline: 'Shared memory for teams of AI agents',
     description: (
       <>
@@ -191,7 +191,7 @@ const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     id: 'madez-voice',
     title: 'Mad EZ Voice AI',
     category: 'Voice AI · Trades',
-    image: '/images/mad_ez_media_mock.png',
+    image: '/images/systems/mad-ez-voice-ai.webp',
     tagline: '24/7 AI receptionist for local trades',
     description: (
       <>
@@ -222,7 +222,7 @@ const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     id: 'agent-fleet',
     title: '20+ Agent Fleet',
     category: 'Live Production Ops',
-    image: '/images/tony_showcase.png',
+    image: '/images/systems/agent-fleet.webp',
     tagline: 'Coordinated daily multi-agent operations',
     description: (
       <>
@@ -253,7 +253,7 @@ const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     id: 'folana',
     title: "Folana's Journal",
     category: 'Autonomous Media Pipeline',
-    image: '/images/folana_episode_251.png',
+    image: '/images/systems/folanas-journal.webp',
     tagline: 'Daily creator media pipeline running on its own',
     description: (
       <>
@@ -281,7 +281,7 @@ const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     id: 'homegauge',
     title: 'HomeGauge Field Voice',
     category: 'Field Automation',
-    image: '/images/favor-ai-preview.png',
+    image: '/images/systems/homegauge-field-voice.webp',
     tagline: 'Hands-free voice reporting for field inspections',
     description: (
       <>
