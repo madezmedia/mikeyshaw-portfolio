@@ -157,7 +157,7 @@ const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     id: 'logmem',
     title: 'LogMem Protocol',
     category: 'Open-Source Protocol',
-    image: '/images/ez_influencer_360.png',
+    image: '/images/systems/logmem-protocol.webp',
     tagline: 'Shared memory for teams of AI agents',
     description: (
       <>
@@ -191,7 +191,7 @@ const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     id: 'madez-voice',
     title: 'Mad EZ Voice AI',
     category: 'Voice AI · Trades',
-    image: '/images/mad_ez_media_mock.png',
+    image: '/images/systems/mad-ez-voice-ai.webp',
     tagline: '24/7 AI receptionist for local trades',
     description: (
       <>
@@ -205,15 +205,27 @@ const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     ),
     actions: (
       <>
-        <a href="https://madezmedia.com" target="_blank" rel="noopener noreferrer" className="ms-btn">
-          Visit Mad EZ Media
+        <a href="https://www.madezmedia.com/projects" target="_blank" rel="noopener noreferrer" className="ms-btn">
+          View 7 Case Studies
           <ArrowUpRight aria-hidden="true" className="size-4" />
         </a>
         <a
-          href="#book-call"
+          href="https://www.madezmedia.com/for/electricians"
+          target="_blank"
+          rel="noopener noreferrer"
           className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[var(--ms-r-button)] border-2 border-[var(--ms-text)] px-4 font-sans text-xs font-bold uppercase tracking-[0.1em] text-[var(--ms-text)] no-underline hover:bg-[var(--ms-surface)]"
         >
-          Book a live walkthrough
+          Electricians Proof
+          <ArrowUpRight aria-hidden="true" className="size-3.5" />
+        </a>
+        <a
+          href="https://www.madezmedia.com/testimonials"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[var(--ms-r-button)] border-2 border-[var(--ms-text)] px-4 font-sans text-xs font-bold uppercase tracking-[0.1em] text-[var(--ms-text)] no-underline hover:bg-[var(--ms-surface)]"
+        >
+          Google Reviews
+          <ArrowUpRight aria-hidden="true" className="size-3.5" />
         </a>
       </>
     ),
@@ -222,7 +234,7 @@ const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     id: 'agent-fleet',
     title: '20+ Agent Fleet',
     category: 'Live Production Ops',
-    image: '/images/tony_showcase.png',
+    image: '/images/systems/agent-fleet.webp',
     tagline: 'Coordinated daily multi-agent operations',
     description: (
       <>
@@ -253,7 +265,7 @@ const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     id: 'folana',
     title: "Folana's Journal",
     category: 'Autonomous Media Pipeline',
-    image: '/images/folana_episode_251.png',
+    image: '/images/systems/folanas-journal.webp',
     tagline: 'Daily creator media pipeline running on its own',
     description: (
       <>
@@ -281,7 +293,7 @@ const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     id: 'homegauge',
     title: 'HomeGauge Field Voice',
     category: 'Field Automation',
-    image: '/images/favor-ai-preview.png',
+    image: '/images/systems/homegauge-field-voice.webp',
     tagline: 'Hands-free voice reporting for field inspections',
     description: (
       <>
@@ -303,16 +315,16 @@ const SHOWCASE_PROJECTS: ShowcaseProject[] = [
 ];
 
 const SKILLS = [
-  'AI agents & orchestration',
-  'Persistent agent memory (LogMem)',
-  'Voice AI (Vapi / Retell class)',
-  'LLM routing (Claude · GPT · Grok · Gemini)',
-  'MCP tooling & Redis',
-  'TypeScript & Next.js',
-  'GoHighLevel pipelines',
-  'Outbound & intent-data engines',
-  'GEO / AEO visibility',
-  'Human-in-the-loop governance',
+  'AI research & analysis',
+  'Workflow automation',
+  'Software engineering (TypeScript · Next.js · MCP · Redis)',
+  'AI tools & multi-agent applications (LogMem · Voice AI)',
+  'Sales & outbound pipeline systems',
+  'Marketing, AEO/GEO & social content pipelines',
+  'Business operations & operator P&L math',
+  'Data analysis & operational reporting',
+  'AI education, enablement & team training',
+  'Charlotte Fractional CTO & human-in-the-loop governance',
 ];
 
 export function FractionalShowcase({

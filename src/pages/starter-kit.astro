@@ -1,8 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
-import mikeyShaw from '../images/mikey-shaw.png';
-import { Image } from 'astro:assets';
 ---
 
 <Layout title="LogMem Starter Kit — The AI Memory Framework for Your Business">
@@ -10,8 +8,6 @@ import { Image } from 'astro:assets';
   
   <!-- Hero -->
   <section class="min-h-screen bg-[var(--ms-ground)] pt-32 pb-20 relative overflow-hidden">
-    <!-- Subtle background texture -->
-    <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('/textures/approach-texture.png'); background-size: cover;"></div>
     
     <div class="max-w-6xl mx-auto px-6 relative z-10">
       <!-- Eyebrow -->
@@ -298,14 +294,13 @@ import { Image } from 'astro:assets';
       <div class="flex flex-col md:flex-row gap-12 items-center">
         <div class="w-full md:w-1/3 flex justify-center">
           <div class="relative">
-            <Image 
-              src={mikeyShaw}
+            <img
+              src="/images/mikey-shaw-studio.jpg"
               alt="Mikey Shaw"
-              class="w-48 h-48 object-cover rounded-2xl grayscale"
-              width={384}
-              height={384}
-              format="avif"
-              quality="high"
+              width="192"
+              height="192"
+              loading="lazy"
+              class="w-48 h-48 object-cover object-top rounded-2xl border border-[var(--ms-border)]"
             />
             <div class="absolute -bottom-3 -right-3 bg-[var(--ms-inverse-bg)] text-white px-4 py-2 rounded-full">
               <span class="font-label-mono text-[10px] uppercase tracking-wider font-bold">Made by Mikey</span>
