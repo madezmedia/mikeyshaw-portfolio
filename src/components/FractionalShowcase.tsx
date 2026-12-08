@@ -205,15 +205,27 @@ const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     ),
     actions: (
       <>
-        <a href="https://madezmedia.com" target="_blank" rel="noopener noreferrer" className="ms-btn">
-          Visit Mad EZ Media
+        <a href="https://www.madezmedia.com/projects" target="_blank" rel="noopener noreferrer" className="ms-btn">
+          View 7 Case Studies
           <ArrowUpRight aria-hidden="true" className="size-4" />
         </a>
         <a
-          href="#book-call"
+          href="https://www.madezmedia.com/for/electricians"
+          target="_blank"
+          rel="noopener noreferrer"
           className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[var(--ms-r-button)] border-2 border-[var(--ms-text)] px-4 font-sans text-xs font-bold uppercase tracking-[0.1em] text-[var(--ms-text)] no-underline hover:bg-[var(--ms-surface)]"
         >
-          Book a live walkthrough
+          Electricians Proof
+          <ArrowUpRight aria-hidden="true" className="size-3.5" />
+        </a>
+        <a
+          href="https://www.madezmedia.com/testimonials"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[var(--ms-r-button)] border-2 border-[var(--ms-text)] px-4 font-sans text-xs font-bold uppercase tracking-[0.1em] text-[var(--ms-text)] no-underline hover:bg-[var(--ms-surface)]"
+        >
+          Google Reviews
+          <ArrowUpRight aria-hidden="true" className="size-3.5" />
         </a>
       </>
     ),
@@ -303,16 +315,16 @@ const SHOWCASE_PROJECTS: ShowcaseProject[] = [
 ];
 
 const SKILLS = [
-  'AI agents & orchestration',
-  'Persistent agent memory (LogMem)',
-  'Voice AI (Vapi / Retell class)',
-  'LLM routing (Claude · GPT · Grok · Gemini)',
-  'MCP tooling & Redis',
-  'TypeScript & Next.js',
-  'GoHighLevel pipelines',
-  'Outbound & intent-data engines',
-  'GEO / AEO visibility',
-  'Human-in-the-loop governance',
+  'AI research & analysis',
+  'Workflow automation',
+  'Software engineering (TypeScript · Next.js · MCP · Redis)',
+  'AI tools & multi-agent applications (LogMem · Voice AI)',
+  'Sales & outbound pipeline systems',
+  'Marketing, AEO/GEO & social content pipelines',
+  'Business operations & operator P&L math',
+  'Data analysis & operational reporting',
+  'AI education, enablement & team training',
+  'Charlotte Fractional CTO & human-in-the-loop governance',
 ];
 
 export function FractionalShowcase({

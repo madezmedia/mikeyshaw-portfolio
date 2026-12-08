@@ -54,10 +54,10 @@ export const PROJECTS: Project[] = [
         featured: true
     },
     {
-        id: 'acmi-memory-interface',
+        id: 'logmem-protocol',
         name: 'LogMem',
         shortDescription: 'Open-Source Persistent Memory & State Protocol for Autonomous AI Agents',
-        fullDescription: 'The open-source state protocol (MIT) giving AI agents persistent Who, Now, and Log memory slots. Features a TypeScript SDK, CLI commands, and a model context protocol (acmi-mcp) server for cross-agent coordination.',
+        fullDescription: 'The open-source state protocol (MIT) giving AI agents persistent Who, Now, and Log memory slots. Features a TypeScript SDK, CLI commands, and a Model Context Protocol (@logmem/mcp) server for cross-agent coordination.',
         category: ['Protocol', 'AI Memory', 'TypeScript SDK'],
         coverImage: '/images/systems/logmem-protocol.webp',
         technologies: [
@@ -67,12 +67,13 @@ export const PROJECTS: Project[] = [
             { name: 'Vercel', icon: '/icons/vercel.svg' }
         ],
         statistics: [
-            { label: 'Spec Version', value: 'v1.4.0', icon: '📄', color: 'var(--ms-accent-text)' }, // Yellow
-            { label: 'SDK', value: 'TS/Node', icon: '📦', color: 'var(--ms-accent-text)' },        // Cyan
-            { label: 'License', value: 'MIT', icon: '🔐', color: 'var(--ms-inverse-fg)' }         // White
+            { label: 'Keys', value: 'Who/Now/Log', icon: '📄', color: 'var(--ms-accent-text)' },
+            { label: 'SDK', value: 'TS/Node', icon: '📦', color: 'var(--ms-accent-text)' },
+            { label: 'License', value: 'MIT', icon: '🔐', color: 'var(--ms-inverse-fg)' }
         ],
         links: [
-            { type: 'github', url: 'https://github.com/madezmedia/acmi' }
+            { type: 'live', url: 'https://logmem.si' },
+            { type: 'github', url: 'https://github.com/logmem/logmem' }
         ],
         featured: true
     },
@@ -101,11 +102,11 @@ export const PROJECTS: Project[] = [
         featured: true
     },
     {
-        id: 'mad-ez-media',
-        name: 'Mad EZ Media Solutions',
-        shortDescription: 'Enterprise Voice AI Answering Systems & Multi-Agent Restaurant Tech',
-        fullDescription: 'Production deployments of conversational voice AI bots and autonomous multi-agent content generators for local businesses and restaurant networks. Features OpenClaw + VAPI integrations and custom Clerk authentication.',
-        category: ['Voice AI', 'Business Tech', 'Agency Work'],
+        id: 'mad-ez-media-trades',
+        name: 'Mad EZ Media Charlotte Trades & Voice Dispatch',
+        shortDescription: '24/7 Voice AI Receptionist, Emergency Triage & Growth Systems for Charlotte Trades',
+        fullDescription: 'Production Voice AI receptionist, emergency dispatch triage, missed-call recovery, AEO/GEO visibility, and live operations audits built for Charlotte plumbers, HVAC teams, and electricians.',
+        category: ['Voice AI', 'Charlotte Trades', 'Business Operations'],
         coverImage: '/images/systems/mad-ez-voice-ai.webp',
         technologies: [
             { name: 'VAPI', icon: '/icons/vapi.svg' },
@@ -115,12 +116,13 @@ export const PROJECTS: Project[] = [
             { name: 'Next.js', icon: '/icons/nextjs.svg' }
         ],
         statistics: [
-            { label: 'Apps Live', value: '6', icon: '📱', color: 'var(--ms-accent-text)' },         // Yellow
-            { label: 'Revenue/Client', value: '$497/mo', icon: '💰', color: 'var(--ms-accent-text)' },// Cyan
-            { label: 'Cost Cut', value: '90%', icon: '📉', color: 'var(--ms-accent-text)' }         // Pink
+            { label: 'Deployments', value: '7 Live', icon: '📱', color: 'var(--ms-accent-text)' },
+            { label: 'Coverage', value: '24/7 Voice', icon: '📞', color: 'var(--ms-accent-text)' },
+            { label: 'Market', value: 'Charlotte', icon: '📍', color: 'var(--ms-accent-text)' }
         ],
         links: [
-            { type: 'live', url: 'https://openclaw-restaurants-1dh0a6pgt-mad-ez-media.vercel.app' }
+            { type: 'live', url: 'https://www.madezmedia.com/projects' },
+            { type: 'demo', url: 'https://www.madezmedia.com/audit' }
         ],
         featured: true
     }

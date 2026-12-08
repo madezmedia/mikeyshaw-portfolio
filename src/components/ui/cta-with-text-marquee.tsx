@@ -326,6 +326,29 @@ export default function CTAWithVerticalMarquee() {
                     Walk through Mad EZ Voice
                   </a>
                 </div>
+
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 border-t border-[#120E24]/20">
+                  {[
+                    { label: "7 Case Studies", href: "https://www.madezmedia.com/projects", key: "projects" },
+                    { label: "Free Live Audit", href: "https://www.madezmedia.com/audit", key: "audit" },
+                    { label: "Google Reviews", href: "https://www.madezmedia.com/testimonials", key: "testimonials" },
+                    { label: "Electricians", href: "https://www.madezmedia.com/for/electricians", key: "electricians" },
+                  ].map((item) => (
+                    <a
+                      key={item.key}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() =>
+                        trackEvent("madez_door_click", { cta: item.key })
+                      }
+                      className="inline-flex min-h-[44px] items-center gap-1 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#120E24] underline decoration-[#120E24]/50 underline-offset-4 hover:decoration-[#120E24]"
+                    >
+                      <span>{item.label}</span>
+                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
               </div>
 
               {/* Right Dark Ink Live Dispatch Marquee Panel */}
