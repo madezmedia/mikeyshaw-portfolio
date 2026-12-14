@@ -4,18 +4,15 @@ import * as React from "react"
 import { trackEvent } from "@/lib/analytics"
 
 /**
- * Starburst Thanks Footer — Brand Kit v3 edition for mikeyshaw.work.
- * Ink (#120E24) ground with subtle 22px dot grid + ember radial glow, Playfair
- * Display 900 extended caps, single-stroke hand-lettered SVG script, loose pen
- * loop, interactive 4-ink starburst (Ember #FF6A2B, Signal Blue #1FB6FF, Safety
- * Yellow #FFC93C, Hot Magenta #FF2D8A), real Mikey Shaw contact pills with
- * pointing hands, and bottom navigation + copyright bar cleared for the
- * Bentley chat FAB.
+ * Brand Kit v3 Editorial Footer — bespoke edition for mikeyshaw.work.
+ * Ink (#120E24) architectural drafting stage with 4-ink hairline press bar,
+ * Plain A four-ink pinwheel lockup, coordinates header + primary call CTA,
+ * interactive rotary pinwheel stamp seal cycling Mikey Shaw operator phrases
+ * with animated double-stroke marker underline + SVG script sub-line, and
+ * 4-column tactile hard-shadow action deck cleared for the Bentley chat FAB.
  */
 
 // #region signoff
-// Pure: lettering, star, loop and dust geometry.
-
 /** A small deterministic hash -> [0, 1), so every render jitters the same way. */
 export const hash = (n: number): number => {
   const s = Math.sin(n * 127.1 + 311.7) * 43758.5453
@@ -24,10 +21,7 @@ export const hash = (n: number): number => {
 
 const round = (v: number): number => Math.round(v * 100) / 100
 
-/**
- * A single-stroke marker alphabet on a 10-unit cap height: [advance, path].
- * Every coordinate is absolute (M, L, Q, Z only), y runs down from the cap line.
- */
+/** Single-stroke marker alphabet on a 10-unit cap height: [advance, path]. */
 export const GLYPHS: Record<string, [number, string]> = {
   A: [6, "M0 10L3 0L6 10M1.2 6.2L4.8 6.2"],
   B: [5.6, "M0 10L0 0L3.2 0Q5.2 0 5.2 2.4Q5.2 4.8 3 4.8L0 4.8M3 4.8Q5.6 4.8 5.6 7.4Q5.6 10 3 10L0 10"],
@@ -81,11 +75,6 @@ export const TRACK = 1.9
 
 export type Glyph = { d: string; x: number; w: number; dy: number; rot: number }
 
-/**
- * Lays text out in the marker alphabet. Accents are stripped (É -> E), case is
- * ignored, and anything the alphabet lacks becomes a space rather than a gap
- * in the middle of a word. `jitter` 0 sets it dead straight.
- */
 export const layoutScript = (
   text: string,
   seed: number = 1,
@@ -117,55 +106,8 @@ export const layoutScript = (
   return { glyphs, width: last ? round(last.x + last.w) : 0 }
 }
 
-/** A closed star: `points` spikes, alternating radii. `wobble` makes the spikes uneven, like a hand-cut sticker. */
-export const starPath = (
-  points: number,
-  outer: number,
-  inner: number,
-  cx: number = 0,
-  cy: number = 0,
-  wobble: number = 0,
-  seed: number = 0,
-): string => {
-  const n = Math.max(3, Math.floor(points) || 3)
-  const pts: string[] = []
-  for (let i = 0; i < n * 2; i++) {
-    const a = (i / (n * 2)) * Math.PI * 2 - Math.PI / 2
-    const r = i % 2 ? inner : outer * (1 + (hash(i * 9.7 + seed) - 0.5) * wobble)
-    pts.push(round(cx + Math.cos(a) * r) + " " + round(cy + Math.sin(a) * r))
-  }
-  return "M" + pts.join("L") + "Z"
-}
-
-/**
- * A pen loop round the headline: a tilted ellipse that goes a little more than
- * once round and spirals in, so the ends overshoot instead of meeting.
- * Fits inside a w x h box.
- */
-export const loopPath = (w: number = 100, h: number = 40, turns: number = 1.1, tilt: number = -5, steps: number = 140): string => {
-  const cx = w / 2
-  const cy = h / 2
-  const rx = w * 0.46
-  const ry = h * 0.36
-  const tr = (tilt * Math.PI) / 180
-  const ct = Math.cos(tr)
-  const st = Math.sin(tr)
-  const pts: string[] = []
-  for (let i = 0; i <= steps; i++) {
-    const u = i / steps
-    const a = Math.PI * 0.92 + u * turns * Math.PI * 2
-    const k = 1 - 0.06 * u + 0.015 * Math.sin(a * 3)
-    const x = Math.cos(a) * rx * k
-    const y = Math.sin(a) * ry * k * (1 + 0.04 * u)
-    pts.push(round(cx + x * ct - y * st) + " " + round(cy + x * st + y * ct))
-  }
-  return "M" + pts.join("L")
-}
-
-/** The next language, wrapping. Never NaN, never out of range. */
 export const cycle = (i: number, n: number): number => (n > 0 && Number.isFinite(i) ? (((Math.floor(i) + 1) % n) + n) % n : 0)
 
-/** "Mikey Shaw" -> "MS". Two letters at most. */
 export const initialsOf = (name: string): string =>
   String(name ?? "")
     .trim()
@@ -175,21 +117,10 @@ export const initialsOf = (name: string): string =>
     .map((w) => w[0])
     .join("")
     .toUpperCase()
-
-/** Specks of dust on the film, in percent of the section. */
-export const dust = (n: number, seed: number = 0): { x: number; y: number; s: number; o: number }[] =>
-  Array.from({ length: Math.max(0, Math.floor(n) || 0) }, (_, i) => ({
-    x: round(hash(i * 1.7 + seed) * 100),
-    y: round(hash(i * 2.9 + seed + 4) * 100),
-    s: round(1 + hash(i * 5.3 + seed) * 2.2),
-    o: round(0.12 + hash(i * 8.1 + seed) * 0.4),
-  }))
 // #endregion
 
 export type FooterLink = {
-  /** Hand-lettered line above the pill, e.g. "Shipped code". */
   caption?: string
-  /** What the pill reads. */
   label: string
   href?: string
 }
@@ -201,9 +132,7 @@ export type FooterNavLink = {
 
 export interface StarburstThanksFooterProps {
   name?: string
-  /** Replaces the generated lockup / monogram. */
   logo?: React.ReactNode
-  /** Clicking the star cycles through these. */
   thanks?: string[]
   tagline?: string
   signoff?: string
@@ -211,27 +140,41 @@ export interface StarburstThanksFooterProps {
   email?: string
   phone?: string
   copiedLabel?: string
-  /** Secondary link rendered cleanly below the email pill. */
   secondaryAction?: FooterNavLink | null
-  /** Bottom navigation links above copyright bar. */
   navLinks?: FooterNavLink[]
   copyright?: string
   locationNote?: string
-  /** Minimum height. Any definite CSS length. */
   height?: string
   background?: string
   ink?: string
   accent?: string
   fontDisplay?: string
   fontSans?: string
-  /** Film grain opacity, 0 to turn it off. */
   grain?: number
   starPoints?: number
   onThanks?: (index: number, word: string) => void
   className?: string
 }
 
-const DEFAULT_THANKS = ["Thank you", "Gracias", "Merci", "Obrigado", "Danke", "Grazie", "Arigato"]
+type OperatorPhrase = {
+  lead: string
+  emphasis: string
+  subline: string
+  ink: string
+  full: string
+}
+
+const OPERATOR_PHRASES: OperatorPhrase[] = [
+  { lead: "Let's", emphasis: "ship", subline: "Next shift starts here", ink: "#FF6A2B", full: "Let's ship" },
+  { lead: "Build", emphasis: "real", subline: "Production not decks", ink: "#1FB6FF", full: "Build real" },
+  { lead: "Answer", emphasis: "every call", subline: "Voice AI that books", ink: "#FFC93C", full: "Answer every call" },
+  { lead: "Shared", emphasis: "memory", subline: "LogMem for your fleet", ink: "#FF2D8A", full: "Shared memory" },
+  { lead: "Charlotte", emphasis: "built", subline: "Operator first systems", ink: "#FF6A2B", full: "Charlotte built" },
+  { lead: "Thank", emphasis: "you", subline: "See you on the next shift", ink: "#1FB6FF", full: "Thank you" },
+]
+
+const KIT_SPARK_INKS = ["#FF6A2B", "#1FB6FF", "#FFC93C", "#FF2D8A"] as const
+const CARD_ACCENTS = ["#FF6A2B", "#1FB6FF", "#FF2D8A", "#FFC93C"] as const
 
 const DEFAULT_LINKS: FooterLink[] = [
   { caption: "Shipped code", label: "github.com/madezmedia", href: "https://github.com/madezmedia" },
@@ -249,178 +192,139 @@ const DEFAULT_NAV_LINKS: FooterNavLink[] = [
   { label: "Resume", href: "/resume" },
 ]
 
-const KIT_SPARK_INKS = ["#FF6A2B", "#1FB6FF", "#FFC93C", "#FF2D8A"] as const
-
-const GRAIN =
-  "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'>" +
-  "<filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/>" +
-  "<feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .7 0'/></filter>" +
-  "<rect width='100%' height='100%' filter='url(%23n)'/></svg>\")"
-
-const ORBIT = loopPath()
-const SEP = starPath(8, 5.6, 1.5)
-const SPECKS = dust(22, 3)
 const SPARKS = Array.from({ length: 12 }, (_, i) => ({
   a: i * 30 + 15,
-  l: i % 2 ? 0.72 : 1,
+  l: i % 2 ? 0.75 : 1,
   color: KIT_SPARK_INKS[i % KIT_SPARK_INKS.length],
 }))
 
-const HAND =
-  "M8 13V3.5A2 2 0 0 1 12 3.5V10.5A2 2 0 0 1 16 10.5V11.5A2 2 0 0 1 20 11.5V12.5A1.8 1.8 0 0 1 23.6 12.5V19" +
-  "Q23.6 27 16 27H13Q9.5 27 7.6 24L3 17.4Q2 15.6 3.6 14.8Q5 14.2 6.2 15.6L8 18Z"
+function splitCustomPhrase(raw: string, index: number, customTagline?: string): OperatorPhrase {
+  const cleaned = raw.trim()
+  const words = cleaned.split(/\s+/).filter(Boolean)
+  const ink = KIT_SPARK_INKS[index % KIT_SPARK_INKS.length]
+  const subline = customTagline ?? OPERATOR_PHRASES[index % OPERATOR_PHRASES.length].subline
+  if (words.length <= 1) {
+    return { lead: "", emphasis: cleaned || "Ship", subline, ink, full: cleaned || "Ship" }
+  }
+  const emphasis = words[words.length - 1]
+  const lead = words.slice(0, -1).join(" ")
+  return { lead, emphasis, subline, ink, full: cleaned }
+}
 
 const CSS =
-  ".stf{position:relative;isolation:isolate;overflow:hidden;overflow:clip;container-type:inline-size;display:flex;flex-direction:column;width:100%;box-sizing:border-box;background-color:var(--stf-bg);background-image:radial-gradient(circle at 50% 42%,rgba(255,106,43,.11) 0%,rgba(52,30,62,.34) 44%,transparent 76%),radial-gradient(rgba(196,189,230,.08) 1px,transparent 1px);background-size:100% 100%,22px 22px;border-top:4px solid var(--stf-accent);color:var(--stf-ink);font-family:var(--stf-sans);-webkit-font-smoothing:antialiased;touch-action:pan-y}" +
-  ".stf::before{content:'';position:absolute;inset:-50%;z-index:0;pointer-events:none;background-image:" + GRAIN + ";background-size:180px 180px;opacity:var(--stf-grain);mix-blend-mode:difference;animation:stf-grain .9s steps(1) infinite}" +
-  ".stf::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 78% 72% at 50% 45%,transparent 48%,color-mix(in oklab,var(--stf-bg) 52%,#000) 100%)}" +
+  ".stf{position:relative;isolation:isolate;overflow:hidden;overflow:clip;container-type:inline-size;display:flex;flex-direction:column;width:100%;box-sizing:border-box;background-color:var(--stf-bg);background-image:radial-gradient(ellipse 72% 48% at 50% 44%,rgba(255,106,43,.10) 0%,rgba(52,30,62,.28) 46%,transparent 78%),linear-gradient(rgba(196,189,230,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(196,189,230,.04) 1px,transparent 1px),radial-gradient(rgba(196,189,230,.085) 1px,transparent 1px);background-size:100% 100%,120px 120px,120px 120px,24px 24px;color:var(--stf-ink);font-family:var(--stf-sans);-webkit-font-smoothing:antialiased;touch-action:pan-y}" +
+  ".stf-pressbar{display:grid;grid-template-columns:repeat(4,1fr);width:100%;height:5px;flex:none}" +
   ":where(.stf) button{appearance:none;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer}" +
   ":where(.stf) a{color:inherit;text-decoration:none}" +
   ".stf :focus-visible{outline:3px solid var(--stf-accent);outline-offset:3px;border-radius:6px}" +
   ".stf-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}" +
-  ".stf-fx{position:absolute;inset:0;z-index:0;pointer-events:none}" +
-  ".stf-dust{position:absolute;border-radius:50%;background:var(--stf-ink)}" +
-  ".stf-scratch{position:absolute;width:1px;background:linear-gradient(transparent,var(--stf-ink),transparent);opacity:.16}" +
-  ".stf-in{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;width:100%;max-width:1440px;margin:0 auto;padding:clamp(32px,4.5cqw,60px) clamp(20px,4cqw,60px) clamp(28px,3.5cqw,44px)}" +
-  // Official Mikey Shaw lockup
-  ".stf-mslockup{display:inline-flex;align-items:center;gap:.65em;min-height:44px;padding:4px 8px;font-size:clamp(13px,1.35cqw,16px);color:var(--stf-ink)}" +
-  ".stf-msicon{width:2.55em;height:2.55em;flex:none;transition:transform .7s cubic-bezier(.16,1,.3,1)}" +
+  ".stf-in{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;width:100%;max-width:1360px;margin:0 auto;padding:clamp(24px,3.6cqw,48px) clamp(20px,4cqw,56px) clamp(28px,3.5cqw,44px);box-sizing:border-box}" +
+  // Header strip
+  ".stf-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;padding-bottom:20px;border-bottom:1px solid #3A2F6B}" +
+  ".stf-head-r{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}" +
+  ".stf-coords{font-family:var(--stf-mono);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#C4BDE6}" +
+  ".stf-cta{display:inline-flex;align-items:center;gap:.45em;min-height:44px;padding:0 18px;border-radius:6px;border:1.5px solid #FF6A2B;background:#181230;color:#FFFFFF;font-family:var(--stf-sans);font-weight:900;font-size:13px;letter-spacing:.03em;box-shadow:4px 4px 0 #FF6A2B;transition:transform .16s cubic-bezier(.16,1,.3,1),box-shadow .16s,background .16s,color .16s}" +
+  ".stf-cta:hover{background:#FF6A2B;color:#120E24;transform:translate(2px,2px);box-shadow:2px 2px 0 #FFFFFF}" +
+  ".stf-cta:active{transform:translate(4px,4px);box-shadow:none}" +
+  // Pinwheel lockup
+  ".stf-mslockup{display:inline-flex;align-items:center;gap:.65em;min-height:44px;padding:4px 6px 4px 0;font-size:clamp(13px,1.35cqw,16px);color:var(--stf-ink)}" +
+  ".stf-msicon{width:2.45em;height:2.45em;flex:none;transition:transform .7s cubic-bezier(.16,1,.3,1)}" +
   ".stf-mslockup:hover .stf-msicon{transform:rotate(90deg)}" +
-  ".stf-mswm{display:inline-flex;flex-direction:column;gap:.36em}" +
-  ".stf-msname{font-family:var(--stf-sans);font-weight:900;font-size:1.45em;line-height:.86;letter-spacing:-.005em;text-transform:uppercase;white-space:nowrap}" +
-  ".stf-msbar{display:block;height:.3em;width:100%;background:var(--stf-accent)}" +
-  // Generic fallback monogram
+  ".stf-mswm{display:inline-flex;flex-direction:column;gap:.34em}" +
+  ".stf-msname{font-family:var(--stf-sans);font-weight:900;font-size:1.4em;line-height:.86;letter-spacing:-.005em;text-transform:uppercase;white-space:nowrap}" +
+  ".stf-msbar{display:block;height:.28em;width:100%;background:var(--stf-accent)}" +
+  // Fallback monogram
   ".stf-logo{display:inline-flex;align-items:center;gap:.55em;font-size:clamp(12px,1.45cqw,18px)}" +
-  ".stf-mark{display:block;flex:none;max-width:none;overflow:visible}" +
-  ".stf-mark path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square;stroke-linejoin:miter;transition:transform .45s cubic-bezier(.2,.9,.3,1.3)}" +
-  ".stf-mark-i path{stroke-width:1.7}" +
-  ".stf-logo:hover .stf-mark-l{transform:translateX(-1.6px)}" +
-  ".stf-logo:hover .stf-mark-r{transform:translateX(1.6px)}" +
-  ".stf-name{display:flex;flex-direction:column;font-family:var(--stf-display);font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:.01em}" +
-  // Headline stage
-  ".stf-mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(44px,6.5cqw,92px) 0 clamp(32px,5cqw,72px);text-align:center}" +
-  ".stf-stage{position:relative;display:flex;flex-direction:column;align-items:center;font-size:clamp(38px,7.8cqw,112px)}" +
-  ".stf-stage:hover{--stf-orot:-2.5deg;--stf-osc:1.03}" +
-  ".stf-h{position:relative;z-index:2;margin:0;font-family:var(--stf-display);font-weight:900;font-size:1em;line-height:.96;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap;color:var(--stf-ink)}" +
+  ".stf-mark{display:block;flex:none;overflow:visible}" +
+  ".stf-mark path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}" +
+  ".stf-name{display:flex;flex-direction:column;font-family:var(--stf-display);font-weight:900;text-transform:uppercase;line-height:.92}" +
+  // Centerpiece editorial stage
+  ".stf-stage-frame{position:relative;margin:clamp(24px,4cqw,44px) 0 clamp(28px,4cqw,44px);padding:clamp(30px,4.5cqw,56px) clamp(18px,4cqw,48px);border:1px solid rgba(58,47,107,.75);border-radius:12px;background:rgba(18,14,36,.68);display:flex;flex-direction:column;align-items:center;text-align:center}" +
+  ".stf-crop{position:absolute;width:14px;height:14px;border-color:#FF6A2B;border-style:solid;pointer-events:none}" +
+  ".stf-crop-tl{top:-1px;left:-1px;border-width:2px 0 0 2px;border-top-left-radius:4px}" +
+  ".stf-crop-tr{top:-1px;right:-1px;border-width:2px 2px 0 0;border-top-right-radius:4px}" +
+  ".stf-crop-bl{bottom:-1px;left:-1px;border-width:0 0 2px 2px;border-bottom-left-radius:4px}" +
+  ".stf-crop-br{bottom:-1px;right:-1px;border-width:0 2px 2px 0;border-bottom-right-radius:4px}" +
+  ".stf-kicker{margin:0 0 18px;font-family:var(--stf-mono);font-weight:700;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#C4BDE6}" +
+  ".stf-hero-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:20px clamp(20px,3.5cqw,44px);width:100%}" +
+  ".stf-headline-wrap{position:relative;display:inline-flex;flex-direction:column;align-items:center;max-width:100%}" +
+  ".stf-h{margin:0;font-family:var(--stf-display);font-weight:900;font-size:clamp(40px,7.2cqw,100px);line-height:.96;letter-spacing:-.025em;color:var(--stf-ink)}" +
+  ".stf-h em{font-style:italic;color:var(--stf-phrase-ink,var(--stf-accent))}" +
   ".stf-ch{display:inline-block}" +
   ".stf:not(.is-in) .stf-ch{opacity:0}" +
-  ".stf.is-in .stf-ch{animation:stf-drop .7s cubic-bezier(.2,1.5,.35,1) both}" +
-  ".stf-tag{position:relative;z-index:2;margin:.12em 0 0 -.18em;color:#C4BDE6}" +
-  ".stf-orbit{position:absolute;left:-12%;top:-34%;width:124%;height:158%;z-index:1;overflow:visible;max-width:none;pointer-events:none;color:var(--stf-ink);opacity:.85;transform:translate(calc(var(--stf-px,0) * -6px),calc(var(--stf-py,0) * -4px)) rotate(var(--stf-orot,0deg)) scale(var(--stf-osc,1));transition:transform .8s cubic-bezier(.2,.8,.2,1)}" +
-  ".stf-orbit path{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-dasharray:var(--l,999) var(--l,999);stroke-dashoffset:var(--l,999)}" +
-  ".stf.is-in .stf-orbit path{animation:stf-write 1.5s .15s cubic-bezier(.5,0,.3,1) forwards}" +
-  // Starburst
-  ".stf-star-wrap{position:absolute;z-index:3;right:-.68em;top:-1.15em;width:1.45em;height:1.45em;transform:translate(calc(var(--stf-px,0) * 18px),calc(var(--stf-py,0) * 12px));transition:transform .6s cubic-bezier(.2,.8,.2,1)}" +
-  ".stf-star{position:relative;display:block;width:100%;height:100%;border-radius:50%;color:var(--stf-accent);transition:transform .35s cubic-bezier(.2,.9,.3,1.4)}" +
-  ".stf-star:hover{transform:scale(1.08)}" +
-  ".stf-star:active{transform:scale(.94)}" +
-  ".stf-star-pop{display:block;width:100%;height:100%}" +
-  ".stf-star-svg{display:block;width:100%;height:100%;max-width:none;overflow:visible;animation:stf-spin 48s linear infinite;transition:filter .3s}" +
-  ".stf-star:hover .stf-star-svg{filter:drop-shadow(0 0 .14em var(--stf-accent))}" +
-  ".stf-star-svg path{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:miter}" +
+  ".stf.is-in .stf-ch{animation:stf-drop .55s cubic-bezier(.2,1.4,.35,1) both}" +
+  ".stf-swoosh{display:block;width:min(100%,460px);height:16px;margin-top:6px;overflow:visible;color:var(--stf-phrase-ink,var(--stf-accent))}" +
+  ".stf-swoosh path{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:var(--l,600) var(--l,600);stroke-dashoffset:var(--l,600)}" +
+  ".stf.is-in .stf-swoosh path{animation:stf-write .9s .1s cubic-bezier(.5,0,.3,1) forwards}" +
+  // Rotary pinwheel stamp seal
+  ".stf-seal-col{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none}" +
+  ".stf-seal{position:relative;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #3A2F6B;background:#181230;box-shadow:3px 3px 0 var(--stf-phrase-ink,#FF6A2B);transition:transform .25s cubic-bezier(.2,.9,.3,1.3),box-shadow .25s}" +
+  ".stf-seal:hover{transform:scale(1.06)}" +
+  ".stf-seal:active{transform:scale(.95);box-shadow:1px 1px 0 var(--stf-phrase-ink,#FF6A2B)}" +
+  ".stf-seal-ring{position:absolute;inset:0;width:100%;height:100%;animation:stf-spin 26s linear infinite}" +
+  ".stf-seal-ring text{font-family:var(--stf-mono);font-weight:700;font-size:8.3px;letter-spacing:1.75px;fill:#C4BDE6;text-transform:uppercase}" +
+  ".stf-seal-core{display:block;width:44px;height:44px}" +
+  ".stf-seal-count{font-family:var(--stf-mono);font-weight:700;font-size:10px;letter-spacing:.16em;color:#C4BDE6}" +
   ".stf-sparks{position:absolute;inset:0;pointer-events:none}" +
-  ".stf-spark{position:absolute;left:50%;top:50%;width:62%;height:2.5px;margin-top:-1.25px;transform-origin:0 50%;transform:rotate(var(--a))}" +
+  ".stf-spark{position:absolute;left:50%;top:50%;width:66%;height:2.5px;margin-top:-1.25px;transform-origin:0 50%;transform:rotate(var(--a))}" +
   ".stf-spark i{display:block;height:100%;border-radius:2px;background:var(--spark-c,var(--stf-accent));transform-origin:0 50%;animation:stf-shoot .72s cubic-bezier(.15,.8,.3,1) forwards}" +
-  ".stf-signoff{position:relative;z-index:2;margin:2.2em 0 0;max-width:46ch;font-size:clamp(13px,1.15cqw,16px);line-height:1.5;color:#C4BDE6}" +
-  // Contact Pills
-  ".stf-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:clamp(14px,1.5cqw,22px) clamp(8px,1cqw,14px);font-size:clamp(13px,1.2cqw,16px);margin-bottom:clamp(28px,4cqw,44px)}" +
-  ".stf-item{display:flex;flex-direction:column;align-items:center}" +
-  ".stf-item.has-hand{padding-bottom:1.35em}" +
-  ".stf-cap{height:1.9em;display:flex;align-items:flex-end;justify-content:center;margin-bottom:.35em;color:#C4BDE6}" +
-  ".stf-cap-copied{color:var(--stf-accent)}" +
-  ".stf-pillwrap{position:relative}" +
-  ".stf-pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1.5px solid #3A2F6B;background:rgba(30,22,64,.82);border-radius:999px;padding:.45em 1.05em;line-height:1.2;font-weight:700;white-space:nowrap;color:var(--stf-ink);transition:background .22s,border-color .22s,color .22s,transform .22s cubic-bezier(.2,.9,.3,1.4)}" +
-  ".stf-pill:hover,.stf-pill:focus-visible{background:var(--stf-accent);border-color:var(--stf-accent);color:#120E24}" +
-  ".stf-pill:active{transform:scale(.96)}" +
-  ".stf-hand{position:absolute;left:54%;top:calc(100% - .65em);z-index:2;width:1.45em;height:1.85em;pointer-events:none;animation:stf-bob 2.4s ease-in-out infinite}" +
-  ".stf-item:nth-child(4n+3) .stf-hand{animation-delay:-1.2s}" +
-  ".stf-hand svg{display:block;width:100%;height:100%;max-width:none;overflow:visible;transition:transform .22s cubic-bezier(.2,.9,.3,1.4)}" +
-  ".stf-hand .stf-palm{fill:var(--stf-ink);stroke:var(--stf-bg);stroke-width:1.5;stroke-linejoin:round}" +
-  ".stf-hand .stf-knuckle{fill:none;stroke:var(--stf-bg);stroke-width:1.1;stroke-linecap:round}" +
-  ".stf-hand .stf-click{fill:none;stroke:var(--stf-accent);stroke-width:1.5;stroke-linecap:round;opacity:0;transition:opacity .2s}" +
-  ".stf-pillwrap:hover .stf-hand svg,.stf-pillwrap:focus-within .stf-hand svg{transform:translateY(-14%) scale(.9)}" +
-  ".stf-pillwrap:hover .stf-click,.stf-pillwrap:focus-within .stf-click{opacity:1}" +
-  ".stf-sep{display:block;flex:none;width:.72em;height:.72em;margin-top:2.85em;max-width:none;fill:var(--stf-accent);transition:transform .6s cubic-bezier(.2,.9,.3,1.3)}" +
-  ".stf-links:hover .stf-sep{transform:rotate(45deg) scale(1.15)}" +
-  ".stf-secondary{display:inline-flex;align-items:center;min-height:44px;margin-top:.35em;padding:0 .5em;font-family:var(--stf-mono,'Roboto Mono',ui-monospace,monospace);font-weight:700;font-size:.75em;letter-spacing:.14em;text-transform:uppercase;color:#C4BDE6;transition:color .2s}" +
-  ".stf-secondary:hover{color:var(--stf-accent)}" +
-  // Hand-lettered single-stroke SVG script
-  ".stf-script{display:block;flex:none;max-width:none;overflow:visible}" +
-  ".stf .stf-script path{fill:none;stroke:currentColor;stroke-width:.95;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--l,999) var(--l,999);stroke-dashoffset:var(--l,999)}" +
+  ".stf-sub{margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:12px}" +
+  ".stf-tag{color:#FFFFFF}" +
+  ".stf-signoff{margin:0;max-width:52ch;font-size:clamp(14px,1.2cqw,16px);line-height:1.55;color:#C4BDE6}" +
+  // Hand-lettered SVG script
+  ".stf-script{display:block;flex:none;max-width:100%;overflow:visible}" +
+  ".stf .stf-script path{fill:none;stroke:currentColor;stroke-width:1.05;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--l,999) var(--l,999);stroke-dashoffset:var(--l,999)}" +
   ".stf.is-in .stf-script path{animation:stf-write .45s cubic-bezier(.6,.05,.3,1) forwards}" +
+  // 4-column tactile action deck
+  ".stf-deck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;width:100%;margin-bottom:clamp(26px,4cqw,40px)}" +
+  ".stf-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:92px;padding:16px 18px;border-radius:6px;border:1.5px solid #3A2F6B;background:#181230;color:#FFFFFF;text-align:left;box-shadow:4px 4px 0 var(--stf-card-ink,#FF6A2B);transition:transform .16s cubic-bezier(.16,1,.3,1),box-shadow .16s,border-color .16s}" +
+  ".stf-card:hover{border-color:var(--stf-card-ink,#FF6A2B);transform:translate(2px,2px);box-shadow:2px 2px 0 var(--stf-card-ink,#FF6A2B)}" +
+  ".stf-card:active{transform:translate(4px,4px);box-shadow:none}" +
+  ".stf-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}" +
+  ".stf-card-idx{font-family:var(--stf-mono);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--stf-card-ink,#FF6A2B)}" +
+  ".stf-card-ico{width:16px;height:16px;flex:none;color:#C4BDE6;transition:transform .16s,color .16s}" +
+  ".stf-card:hover .stf-card-ico{color:var(--stf-card-ink,#FF6A2B);transform:translate(2px,-2px)}" +
+  ".stf-card-lbl{font-family:var(--stf-sans);font-weight:900;font-size:15px;line-height:1.25;word-break:break-word;color:#FFFFFF}" +
   // Bottom utility strip (nav links + copyright + Bentley FAB clearance)
   ".stf-util{width:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:18px;padding-right:176px;border-top:1px solid #3A2F6B}" +
   ".stf-nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}" +
-  ".stf-navlink{display:inline-flex;align-items:center;min-height:44px;font-family:var(--stf-mono,'Roboto Mono',ui-monospace,monospace);font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#C4BDE6;transition:color .2s}" +
+  ".stf-navlink{display:inline-flex;align-items:center;min-height:44px;font-family:var(--stf-mono);font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#C4BDE6;transition:color .2s}" +
   ".stf-navlink:hover{color:var(--stf-accent)}" +
-  ".stf-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-family:var(--stf-mono,'Roboto Mono',ui-monospace,monospace);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#C4BDE6}" +
+  ".stf-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-family:var(--stf-mono);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#C4BDE6}" +
   ".stf-meta-loc{color:var(--stf-accent)}" +
-  "@container (max-width: 720px){" +
-  ".stf-in{padding-bottom:92px}" +
-  ".stf-mid{padding:36px 0 28px}" +
-  ".stf-links{flex-direction:column;align-items:center}" +
-  ".stf-sep{display:none}" +
-  ".stf-cap{height:1.6em}" +
-  ".stf-util{padding-right:0;flex-direction:column;align-items:flex-start}" +
-  "}" +
+  ".stf-phone-link{color:#C4BDE6;text-decoration:underline;text-underline-offset:3px}" +
+  ".stf-phone-link:hover{color:var(--stf-accent)}" +
+  "@container (max-width: 960px){.stf-deck{grid-template-columns:repeat(2,minmax(0,1fr))}}" +
+  "@container (max-width: 720px){.stf-in{padding-bottom:92px}.stf-util{padding-right:0;flex-direction:column;align-items:flex-start}}" +
+  "@container (max-width: 560px){.stf-deck{grid-template-columns:1fr}.stf-head{flex-direction:column;align-items:flex-start}}" +
   "@keyframes stf-write{to{stroke-dashoffset:0}}" +
-  "@keyframes stf-drop{0%{opacity:0;transform:translateY(-.35em) rotate(-8deg)}60%{opacity:1}100%{opacity:1;transform:none}}" +
+  "@keyframes stf-drop{0%{opacity:0;transform:translateY(-.25em)}100%{opacity:1;transform:none}}" +
   "@keyframes stf-spin{to{transform:rotate(360deg)}}" +
-  "@keyframes stf-shoot{0%{transform:translateX(40%) scaleX(.15);opacity:1}100%{transform:translateX(115%) scaleX(.55);opacity:0}}" +
-  "@keyframes stf-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}" +
-  "@keyframes stf-grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}}" +
+  "@keyframes stf-shoot{0%{transform:translateX(40%) scaleX(.15);opacity:1}100%{transform:translateX(118%) scaleX(.55);opacity:0}}" +
   "@media (prefers-reduced-motion: reduce){" +
-  ".stf::before,.stf-star-svg,.stf-hand{animation:none}" +
-  ".stf-msicon{transition:none}" +
+  ".stf-seal-ring,.stf-msicon{animation:none;transition:none}" +
   ".stf-mslockup:hover .stf-msicon{transform:none}" +
   ".stf:not(.is-in) .stf-ch{opacity:1}" +
   ".stf.is-in .stf-ch{animation:none}" +
-  ".stf .stf-script path,.stf .stf-orbit path{stroke-dashoffset:0}" +
-  ".stf.is-in .stf-script path,.stf.is-in .stf-orbit path{animation:none}" +
+  ".stf .stf-script path,.stf .stf-swoosh path{stroke-dashoffset:0;animation:none}" +
   ".stf-sparks{display:none}" +
-  ".stf-star-wrap,.stf-orbit{transform:none;transition:none}" +
   "}"
 
-const useStrokeLengths = (
-  ref: React.RefObject<SVGSVGElement | null>,
-  key: string,
-  screen: boolean = false,
-  resizeTarget?: React.RefObject<HTMLElement | null>,
-) =>
+const useStrokeLengths = (ref: React.RefObject<SVGSVGElement | null>, key: string) =>
   React.useEffect(() => {
-    const measure = () => {
-      ref.current?.querySelectorAll("path").forEach((p) => {
-        const total = p.getTotalLength()
-        let len = total
-        const m = screen ? p.getScreenCTM() : null
-        if (m) {
-          len = 0
-          let prev: DOMPoint | null = null
-          for (let i = 0; i <= 64; i++) {
-            const q = p.getPointAtLength((i / 64) * total).matrixTransform(m)
-            if (prev) len += Math.hypot(q.x - prev.x, q.y - prev.y)
-            prev = q
-          }
-          len *= 1.6
-        }
-        p.style.setProperty("--l", String(Math.ceil(len) + 1))
-      })
-    }
-    measure()
-    if (!screen || !resizeTarget?.current || typeof ResizeObserver === "undefined") return
-    const ro = new ResizeObserver(measure)
-    ro.observe(resizeTarget.current)
-    return () => ro.disconnect()
-  }, [ref, key, screen, resizeTarget])
+    ref.current?.querySelectorAll("path").forEach((p) => {
+      const len = p.getTotalLength()
+      p.style.setProperty("--l", String(Math.ceil(len) + 2))
+    })
+  }, [ref, key])
 
-/** Text in the marker alphabet. `cap` is the cap height in em. */
 function Script({
   text,
   seed = 1,
   cap,
   className = "",
   delay = 0,
-  step = 0.06,
+  step = 0.04,
 }: {
   text: string
   seed?: number
@@ -457,35 +361,41 @@ function Script({
   )
 }
 
-/** Official Brand Kit v3 Plain A four-ink pinwheel + Mikey Shaw wordmark lockup. */
-export function MikeyPinwheelLockup() {
+function PinwheelMark({ className }: { className?: string }) {
   const qid = React.useId().replace(/[^a-zA-Z0-9_-]/g, "")
   return (
-    <a href="/" className="stf-mslockup" aria-label="Mikey Shaw home">
-      <svg className="stf-msicon" viewBox="0 0 128 128" aria-hidden="true" focusable="false">
-        <defs>
-          <g id={qid}>
-            <g transform="translate(1.6 -1.6)">
-              <path d="M64 64V30A34 34 0 0 1 98 64Z" />
-              <g transform="rotate(45 64 64)">
-                <path d="M57 44L62 18.5Q64 14 66 18.5L71 44Z" />
-                <circle cx="64" cy="7.5" r="5.5" />
-              </g>
-              <g transform="rotate(20 64 64)">
-                <path d="M59.5 40L62.7 22.5Q64 19 65.3 22.5L68.5 40Z" />
-                <circle cx="64" cy="12.5" r="3" />
-              </g>
-              <circle cx="64" cy="17" r="4.5" transform="rotate(72 64 64)" />
+    <svg className={className} viewBox="0 0 128 128" aria-hidden="true" focusable="false">
+      <defs>
+        <g id={qid}>
+          <g transform="translate(1.6 -1.6)">
+            <path d="M64 64V30A34 34 0 0 1 98 64Z" />
+            <g transform="rotate(45 64 64)">
+              <path d="M57 44L62 18.5Q64 14 66 18.5L71 44Z" />
+              <circle cx="64" cy="7.5" r="5.5" />
             </g>
+            <g transform="rotate(20 64 64)">
+              <path d="M59.5 40L62.7 22.5Q64 19 65.3 22.5L68.5 40Z" />
+              <circle cx="64" cy="12.5" r="3" />
+            </g>
+            <circle cx="64" cy="17" r="4.5" transform="rotate(72 64 64)" />
           </g>
-        </defs>
-        <g transform="translate(64 64) scale(1.08) translate(-64 -64)">
-          <use href={`#${qid}`} fill="#FF2D8A" />
-          <use href={`#${qid}`} transform="rotate(90 64 64)" fill="#1FB6FF" />
-          <use href={`#${qid}`} transform="rotate(180 64 64)" fill="#FFC93C" />
-          <use href={`#${qid}`} transform="rotate(270 64 64)" fill="#9B6BFF" />
         </g>
-      </svg>
+      </defs>
+      <g transform="translate(64 64) scale(1.08) translate(-64 -64)">
+        <use href={`#${qid}`} fill="#FF2D8A" />
+        <use href={`#${qid}`} transform="rotate(90 64 64)" fill="#1FB6FF" />
+        <use href={`#${qid}`} transform="rotate(180 64 64)" fill="#FFC93C" />
+        <use href={`#${qid}`} transform="rotate(270 64 64)" fill="#9B6BFF" />
+      </g>
+    </svg>
+  )
+}
+
+/** Official Brand Kit v3 Plain A four-ink pinwheel + Mikey Shaw wordmark lockup. */
+export function MikeyPinwheelLockup() {
+  return (
+    <a href="/" className="stf-mslockup" aria-label="Mikey Shaw home">
+      <PinwheelMark className="stf-msicon" />
       <span className="stf-mswm">
         <span className="stf-msname">Mikey Shaw</span>
         <span className="stf-msbar" aria-hidden="true" />
@@ -502,9 +412,9 @@ function Monogram({ name }: { name: string }) {
   return (
     <span className="stf-logo">
       <svg className="stf-mark" viewBox={"-8 -2 " + vbW + " 14"} style={{ height: "2.4em", width: (2.4 * vbW) / 14 + "em" }} aria-hidden="true" focusable="false">
-        <path className="stf-mark-l" d="M-6 0L-2 5L-6 10" />
-        <path className="stf-mark-r" d={"M" + (width + 6) + " 0L" + (width + 2) + " 5L" + (width + 6) + " 10"} />
-        <g className="stf-mark-i">
+        <path d="M-6 0L-2 5L-6 10" />
+        <path d={"M" + (width + 6) + " 0L" + (width + 2) + " 5L" + (width + 6) + " 10"} />
+        <g>
           {glyphs.map((g, i) => (
             <path key={i} d={g.d} transform={"translate(" + g.x + " 0)"} />
           ))}
@@ -519,22 +429,13 @@ function Monogram({ name }: { name: string }) {
   )
 }
 
-function Hand() {
+function MarkerSwoosh({ phraseKey }: { phraseKey: string }) {
+  const ref = React.useRef<SVGSVGElement>(null)
+  useStrokeLengths(ref, phraseKey)
   return (
-    <span className="stf-hand" aria-hidden="true">
-      <svg viewBox="0 -5 26 33" focusable="false">
-        <path className="stf-click" d="M10 0.2V-3.4M5.6 1.4L3.3-0.9M14.4 1.4L16.7-0.9" />
-        <path className="stf-palm" d={HAND} />
-        <path className="stf-knuckle" d="M12 10.5V15M16 11.5V15.5M20 12.5V16" />
-      </svg>
-    </span>
-  )
-}
-
-function Sep() {
-  return (
-    <svg className="stf-sep" viewBox="-6 -6 12 12" aria-hidden="true" focusable="false">
-      <path d={SEP} />
+    <svg ref={ref} key={phraseKey} className="stf-swoosh" viewBox="0 0 360 18" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M4 11 Q 110 2 220 9 T 356 6" />
+      <path d="M48 16 Q 170 9 312 14" style={{ strokeWidth: 1.7, opacity: 0.72 }} />
     </svg>
   )
 }
@@ -542,40 +443,44 @@ function Sep() {
 export default function StarburstThanksFooter({
   name = "Mikey Shaw",
   logo,
-  thanks = DEFAULT_THANKS,
-  tagline = "For your time",
+  thanks,
+  tagline,
   signoff = "Operator first. Systems that answer, book, and remember.",
   links = DEFAULT_LINKS,
   email = "michael@madezmedia.com",
   phone = "",
   copiedLabel = "Copied!",
-  secondaryAction = { label: "Book a 20-min architecture call →", href: "/#book-call" },
+  secondaryAction = { label: "Book a 20-min call", href: "/#book-call" },
   navLinks = DEFAULT_NAV_LINKS,
   copyright = `© ${new Date().getFullYear()} Mikey Shaw`,
   locationNote = "Charlotte, NC",
-  height = "min(86svh, 760px)",
+  height = "auto",
   background = "#120E24",
   ink = "#FFFFFF",
   accent = "#FF6A2B",
   fontDisplay = "var(--ms-font-head, 'Playfair Display', Georgia, serif)",
   fontSans = "var(--ms-font-body, 'Raleway', 'Helvetica Neue', Arial, sans-serif)",
-  grain = 0.1,
-  starPoints = 10,
+  grain = 0,
   onThanks,
   className = "",
 }: StarburstThanksFooterProps) {
   const rootRef = React.useRef<HTMLElement>(null)
   const popRef = React.useRef<HTMLSpanElement>(null)
-  const orbitRef = React.useRef<SVGSVGElement>(null)
-  useStrokeLengths(orbitRef, "orbit", true, rootRef)
+  const ringId = React.useId().replace(/[^a-zA-Z0-9_-]/g, "")
   const [seen, setSeen] = React.useState(false)
   const [idx, setIdx] = React.useState(0)
   const [burst, setBurst] = React.useState(0)
   const [copied, setCopied] = React.useState(0)
 
-  const words = thanks.filter((w) => w && w.trim()).length ? thanks.filter((w) => w && w.trim()) : ["Thank you"]
-  const word = words[idx % words.length]
-  const star = React.useMemo(() => starPath(starPoints, 46, 20, 0, 0, 0.22, 2), [starPoints])
+  const phrases = React.useMemo(() => {
+    const custom = thanks?.filter((w) => w && w.trim()) ?? []
+    if (custom.length > 0) return custom.map((w, i) => splitCustomPhrase(w, i, tagline))
+    if (tagline) return OPERATOR_PHRASES.map((p) => ({ ...p, subline: tagline }))
+    return OPERATOR_PHRASES
+  }, [thanks, tagline])
+
+  const current = phrases[idx % phrases.length]
+  const counterLabel = `${String((idx % phrases.length) + 1).padStart(2, "0")} / ${String(phrases.length).padStart(2, "0")}`
 
   React.useEffect(() => {
     const el = rootRef.current
@@ -590,7 +495,7 @@ export default function StarburstThanksFooter({
           io.disconnect()
         }
       },
-      { threshold: 0.15 },
+      { threshold: 0.12 },
     )
     io.observe(el)
     return () => io.disconnect()
@@ -602,25 +507,26 @@ export default function StarburstThanksFooter({
     return () => clearTimeout(id)
   }, [copied])
 
-  const thank = () => {
-    const next = cycle(idx, words.length)
+  const cyclePhrase = () => {
+    const next = cycle(idx, phrases.length)
     setIdx(next)
     setBurst((b) => b + 1)
-    trackEvent("footer_starburst_click", { word: words[next], index: next })
-    onThanks?.(next, words[next])
+    trackEvent("footer_starburst_click", { word: phrases[next].full, index: next })
+    onThanks?.(next, phrases[next].full)
     const reduced = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
-    if (!reduced)
+    if (!reduced) {
       popRef.current?.animate?.(
         [
           { transform: "scale(1) rotate(0deg)" },
-          { transform: "scale(1.25) rotate(200deg)", offset: 0.45 },
+          { transform: "scale(1.18) rotate(180deg)", offset: 0.45 },
           { transform: "scale(1) rotate(360deg)" },
         ],
-        { duration: 700, easing: "cubic-bezier(.2,.9,.25,1.1)" },
+        { duration: 680, easing: "cubic-bezier(.2,.9,.25,1.1)" },
       )
+    }
   }
 
-  const copy = async () => {
+  const copyEmail = async () => {
     if (!email) return
     trackEvent("footer_email_copy", { email })
     try {
@@ -631,26 +537,14 @@ export default function StarburstThanksFooter({
     }
   }
 
-  const onMove = (e: React.PointerEvent<HTMLElement>) => {
-    const el = rootRef.current
-    if (!el || e.pointerType !== "mouse") return
-    const r = el.getBoundingClientRect()
-    if (!r.width || !r.height) return
-    el.style.setProperty("--stf-px", (((e.clientX - r.left) / r.width - 0.5) * 2).toFixed(3))
-    el.style.setProperty("--stf-py", (((e.clientY - r.top) / r.height - 0.5) * 2).toFixed(3))
-  }
-  const onLeave = () => {
-    rootRef.current?.style.setProperty("--stf-px", "0")
-    rootRef.current?.style.setProperty("--stf-py", "0")
-  }
-
   const style = {
     "--stf-bg": background,
     "--stf-ink": ink,
     "--stf-accent": accent,
+    "--stf-phrase-ink": current.ink,
     "--stf-display": fontDisplay,
     "--stf-sans": fontSans,
-    "--stf-mono": "var(--ms-font-mono, 'Roboto Mono', ui-monospace, monospace)",
+    "--stf-mono": "var(--ms-font-mono, 'Roboto Mono', ui-monospace, Menlo, monospace)",
     "--stf-grain": String(grain),
     minHeight: height,
   } as React.CSSProperties
@@ -663,39 +557,93 @@ export default function StarburstThanksFooter({
       ref={rootRef}
       className={"stf" + (seen ? " is-in" : "") + (className ? " " + className : "")}
       style={style}
-      onPointerMove={onMove}
-      onPointerLeave={onLeave}
     >
       <style>{CSS}</style>
-      <div className="stf-fx" aria-hidden="true">
-        {SPECKS.map((d, i) => (
-          <span key={i} className="stf-dust" style={{ left: d.x + "%", top: d.y + "%", width: d.s, height: d.s, opacity: d.o }} />
-        ))}
-        <span className="stf-scratch" style={{ left: "81%", top: "64%", height: "9%", transform: "rotate(14deg)" }} />
-        <span className="stf-scratch" style={{ left: "13%", top: "22%", height: "6%", transform: "rotate(-8deg)" }} />
+
+      <div className="stf-pressbar" aria-hidden="true">
+        <span style={{ background: "#FF6A2B" }} />
+        <span style={{ background: "#1FB6FF" }} />
+        <span style={{ background: "#FFC93C" }} />
+        <span style={{ background: "#FF2D8A" }} />
       </div>
 
       <div className="stf-in">
-        <div>{brandNode}</div>
+        <div className="stf-head">
+          <div>{brandNode}</div>
+          <div className="stf-head-r">
+            <span className="stf-coords">35.2271° N · 80.8431° W · {locationNote}</span>
+            {secondaryAction && (
+              <a
+                className="stf-cta"
+                href={secondaryAction.href}
+                onClick={() => trackEvent("footer_link_click", { label: secondaryAction.label, href: secondaryAction.href })}
+              >
+                <span>{secondaryAction.label}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
+        </div>
 
-        <div className="stf-mid">
-          <div className="stf-stage">
-            <svg ref={orbitRef} className="stf-orbit" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <path d={ORBIT} vectorEffect="non-scaling-stroke" />
-            </svg>
+        <div className="stf-stage-frame">
+          <span className="stf-crop stf-crop-tl" aria-hidden="true" />
+          <span className="stf-crop stf-crop-tr" aria-hidden="true" />
+          <span className="stf-crop stf-crop-bl" aria-hidden="true" />
+          <span className="stf-crop stf-crop-br" aria-hidden="true" />
 
-            <span className="stf-star-wrap">
+          <p className="stf-kicker">END OF PAGE // OPERATOR SIGNOFF</p>
+
+          <div className="stf-hero-row">
+            <div className="stf-headline-wrap">
+              <h2 className="stf-h">
+                <span className="stf-sr">{current.full + " " + current.subline}</span>
+                <span key={idx} aria-hidden="true">
+                  {current.lead && (
+                    <>
+                      {[...current.lead].map((c, i) => (
+                        <span key={"l-" + i} className="stf-ch" style={{ animationDelay: i * 0.025 + "s" }}>
+                          {c === " " ? "\u00a0" : c}
+                        </span>
+                      ))}
+                      {"\u00a0"}
+                    </>
+                  )}
+                  <em>
+                    {[...current.emphasis].map((c, i) => (
+                      <span
+                        key={"e-" + i}
+                        className="stf-ch"
+                        style={{ animationDelay: (current.lead.length + 1 + i) * 0.025 + "s" }}
+                      >
+                        {c === " " ? "\u00a0" : c}
+                      </span>
+                    ))}
+                  </em>
+                </span>
+              </h2>
+              <MarkerSwoosh phraseKey={String(idx)} />
+            </div>
+
+            <div className="stf-seal-col">
               <button
                 type="button"
-                className="stf-star"
-                onClick={thank}
-                title="Click to say thanks in another language"
-                aria-label={"Say thanks another way (now: " + word + ")"}
+                className="stf-seal"
+                onClick={cyclePhrase}
+                title="Click to cycle operator signoff"
+                aria-label={"Cycle footer signoff (current: " + current.full + ")"}
               >
-                <span ref={popRef} className="stf-star-pop">
-                  <svg className="stf-star-svg" viewBox="-52 -52 104 104" aria-hidden="true" focusable="false">
-                    <path d={star} vectorEffect="non-scaling-stroke" />
-                  </svg>
+                <svg className="stf-seal-ring" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                  <defs>
+                    <path id={ringId} d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0" />
+                  </defs>
+                  <text>
+                    <textPath href={`#${ringId}`} startOffset="0%">
+                      MIKEY SHAW · CHARLOTTE NC · TAP TO CYCLE ·
+                    </textPath>
+                  </text>
+                </svg>
+                <span ref={popRef} className="stf-seal-core">
+                  <PinwheelMark />
                 </span>
                 {burst > 0 && (
                   <span key={burst} className="stf-sparks" aria-hidden="true">
@@ -703,7 +651,7 @@ export default function StarburstThanksFooter({
                       <span
                         key={i}
                         className="stf-spark"
-                        style={{ "--a": s.a + "deg", "--spark-c": s.color, width: 62 * s.l + "%" } as React.CSSProperties}
+                        style={{ "--a": s.a + "deg", "--spark-c": s.color, width: 64 * s.l + "%" } as React.CSSProperties}
                       >
                         <i />
                       </span>
@@ -711,86 +659,76 @@ export default function StarburstThanksFooter({
                   </span>
                 )}
               </button>
-            </span>
-
-            <h2 className="stf-h">
-              <span className="stf-sr">{word + (tagline ? " " + tagline : "")}</span>
-              <span key={idx} aria-hidden="true">
-                {[...word].map((c, i) => (
-                  <span key={i} className="stf-ch" style={{ animationDelay: i * 0.035 + "s" }}>
-                    {c === " " ? "\u00a0" : c}
-                  </span>
-                ))}
-              </span>
-            </h2>
-            {tagline && <Script text={tagline} seed={3} cap={0.5} className="stf-tag" delay={0.6} />}
+              <span className="stf-seal-count" aria-hidden="true">{counterLabel}</span>
+            </div>
           </div>
-          {signoff && <p className="stf-signoff">{signoff}</p>}
+
+          <div className="stf-sub">
+            <Script key={current.subline} text={current.subline} seed={idx + 3} cap={0.95} className="stf-tag" delay={0.15} step={0.025} />
+            {signoff && <p className="stf-signoff">{signoff}</p>}
+          </div>
         </div>
 
-        <nav className="stf-links" aria-label="Contact">
+        <nav className="stf-deck" aria-label="Contact">
           {links.map((l, i) => {
             const isExternal = !!l.href && /^https?:/.test(l.href)
+            const cardInk = CARD_ACCENTS[i % CARD_ACCENTS.length]
+            const num = String(i + 1).padStart(2, "0")
+            const caption = (l.caption || "Link").toUpperCase()
             return (
-              <React.Fragment key={i}>
-                {i > 0 && <Sep />}
-                <div className="stf-item has-hand">
-                  <span className="stf-cap">{l.caption && <Script text={l.caption} seed={i + 7} cap={0.78} delay={0.45 + i * 0.18} step={0.025} />}</span>
-                  <span className="stf-pillwrap">
-                    <a
-                      className="stf-pill"
-                      href={l.href || "#"}
-                      target={isExternal ? "_blank" : undefined}
-                      rel={isExternal ? "noopener noreferrer" : undefined}
-                      onClick={(e) => {
-                        if (!l.href || l.href === "#") e.preventDefault()
-                        trackEvent("footer_link_click", { label: l.label, href: l.href || "" })
-                      }}
-                    >
-                      {l.label}
-                    </a>
-                    <Hand />
-                  </span>
-                </div>
-              </React.Fragment>
+              <a
+                key={l.label + i}
+                className="stf-card"
+                style={{ "--stf-card-ink": cardInk } as React.CSSProperties}
+                href={l.href || "#"}
+                target={isExternal ? "_blank" : undefined}
+                rel={isExternal ? "noopener noreferrer" : undefined}
+                onClick={(e) => {
+                  if (!l.href || l.href === "#") e.preventDefault()
+                  trackEvent("footer_link_click", { label: l.label, href: l.href || "" })
+                }}
+              >
+                <span className="stf-card-top">
+                  <span className="stf-card-idx">{`${num} / ${caption}`}</span>
+                  <svg className="stf-card-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" focusable="false">
+                    <path d="M4.5 11.5L11.5 4.5M6 4.5H11.5V10" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </span>
+                <span className="stf-card-lbl">{l.label}</span>
+              </a>
             )
           })}
+
           {email && (
-            <>
-              {links.length > 0 && <Sep />}
-              <div className="stf-item">
-                <span className="stf-cap stf-cap-copied">
-                  {copied > 0 ? (
-                    <Script key={copied} text={copiedLabel} seed={11} cap={0.78} step={0.025} />
-                  ) : (
-                    <Script text="Direct line" seed={12} cap={0.78} delay={0.45 + links.length * 0.18} step={0.025} />
-                  )}
+            <button
+              type="button"
+              className="stf-card"
+              style={{ "--stf-card-ink": CARD_ACCENTS[links.length % CARD_ACCENTS.length] } as React.CSSProperties}
+              onClick={copyEmail}
+              title="Copy email address"
+            >
+              <span className="stf-card-top">
+                <span className="stf-card-idx">
+                  {copied > 0
+                    ? `${String(links.length + 1).padStart(2, "0")} / ${copiedLabel.toUpperCase()}`
+                    : `${String(links.length + 1).padStart(2, "0")} / DIRECT LINE`}
                 </span>
-                <span className="stf-pillwrap">
-                  <button type="button" className="stf-pill" onClick={copy} title="Copy email address">
-                    {email}
-                  </button>
-                  <Hand />
-                </span>
-                {phone && (
-                  <a className="stf-secondary" href={"tel:" + phone.replace(/[^\d+]/g, "")}>
-                    {phone}
-                  </a>
+                {copied > 0 ? (
+                  <svg className="stf-card-ico" viewBox="0 0 16 16" fill="none" stroke="#FFC93C" strokeWidth="2" aria-hidden="true" focusable="false">
+                    <path d="M3.5 8.5L6.5 11.5L12.5 4.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                ) : (
+                  <svg className="stf-card-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" focusable="false">
+                    <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" />
+                    <path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9A1.5 1.5 0 0 0 3.5 10.5H5.5" />
+                  </svg>
                 )}
-                {secondaryAction && (
-                  <a
-                    className="stf-secondary"
-                    href={secondaryAction.href}
-                    onClick={() => trackEvent("footer_link_click", { label: secondaryAction.label, href: secondaryAction.href })}
-                  >
-                    {secondaryAction.label}
-                  </a>
-                )}
-                <span className="stf-sr" role="status">
-                  {copied ? "Email address copied" : ""}
-                </span>
-              </div>
-            </>
+              </span>
+              <span className="stf-card-lbl">{email}</span>
+              <span className="stf-sr" role="status">
+                {copied ? "Email address copied" : ""}
+              </span>
+            </button>
           )}
         </nav>
 
@@ -815,6 +753,11 @@ export default function StarburstThanksFooter({
             </nav>
           )}
           <div className="stf-meta">
+            {phone && (
+              <a className="stf-phone-link" href={"tel:" + phone.replace(/[^\d+]/g, "")}>
+                {phone}
+              </a>
+            )}
             {copyright && <span>{copyright}</span>}
             {locationNote && <span className="stf-meta-loc">{locationNote}</span>}
           </div>
