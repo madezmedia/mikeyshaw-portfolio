@@ -3,44 +3,78 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 
-// Resume data — Mad EZ Media / Michael Shaw, current version (2026)
+// Resume data — Michael Shaw, v2 (Dec 2026). Every number below comes from a public repo or the LogMem history.
 const competencies = [
     {
-        title: 'AI & Automation',
-        desc: 'Multi-agent orchestration, voice AI systems, automated reporting, predictive workflows'
+        title: 'Multi-agent systems',
+        desc: 'Shared memory, handoffs and human approval gates for fleets of AI agents (LogMem, ACMI)'
     },
     {
-        title: 'Systems Development',
-        desc: 'Full-stack (Next.js, React, TypeScript, Node.js), database design (PostgreSQL/Supabase)'
+        title: 'MCP & agent tooling',
+        desc: 'MCP servers, CLIs and agent skills for Claude Code, Codex, Cursor, Gemini and ChatGPT'
     },
     {
-        title: 'Operations & Logistics',
-        desc: 'Multi-channel dispatch, real-time coordination, scheduling optimization, fleet management'
+        title: 'AI code review',
+        desc: 'Specifying work for AI coding agents, then reviewing, testing and approving their pull requests'
     },
     {
-        title: 'Business Development',
-        desc: 'Client relationship management, CRM design, pipeline tracking, proposal development'
+        title: 'Full-stack TypeScript',
+        desc: 'Node.js, Next.js, React, Astro; Redis, PostgreSQL and Supabase'
     },
     {
-        title: 'Communication',
-        desc: 'Multi-channel coordination (phone, email, Slack, Telegram, SMS), 20+ concurrent accounts'
+        title: 'Voice AI',
+        desc: 'AI receptionists on Vapi, Retell, xAI Grok voice, ElevenLabs, Twilio and Deepgram'
     },
     {
-        title: 'Problem Solving',
-        desc: 'Production debugging under pressure, rapid triage, root cause analysis'
+        title: 'Shipping discipline',
+        desc: 'GitHub Actions CI, node:test, Playwright end-to-end specs, npm release pipelines'
+    }
+];
+
+const openSource = [
+    {
+        name: 'LogMem',
+        href: 'https://github.com/logmem/logmem',
+        meta: 'MIT · logmem.si',
+        dates: 'Oct 2026 — Present',
+        bullets: [
+            'Shared memory and coordination layer that lets Claude, ChatGPT, Codex, Cursor and Gemini work from one log, served over an MCP server and a CLI, self-hostable on Redis',
+            'Designed the Who / Now / Log model: profile, current state and an append-only, attributed log per agent, job and channel, plus a generated Brief so a new session starts caught up',
+            '752 commits and 148 merged pull requests in two months; ~1,700 test cases in 237 files plus 28 Playwright end-to-end specs, run in GitHub Actions with spec and conformance checks',
+            'npm release pipeline with trusted publishing, scoped workspace access, Square billing and BM25 keyword recall'
+        ]
+    },
+    {
+        name: 'ACMI protocol',
+        href: 'https://github.com/madezmedia/acmi',
+        meta: 'MIT · @madezmedia/acmi-mcp on npm',
+        dates: 'Apr 2026 — Present',
+        bullets: [
+            'Open protocol under LogMem (Profile, Signals, Timeline on Redis) with a TypeScript SDK, CLI, 36-check conformance suite and a published MCP server'
+        ]
+    },
+    {
+        name: 'Operator Intake Agent',
+        href: 'https://github.com/madezmedia/operator-intake-agent',
+        meta: 'AMD Developer Hackathon ACT III',
+        dates: 'Oct 2026',
+        bullets: [
+            'Python / FastAPI lead intake agent that captures, qualifies, books and follows up, with Redis shared memory, a vLLM endpoint, Docker Compose and pytest'
+        ]
     }
 ];
 
 const experience = [
     {
-        role: 'Founder & CEO',
-        company: 'Mad EZ Media Partners',
+        role: 'Founder & Lead Engineer',
+        company: 'Mad EZ Media Partners LLC',
         location: 'Charlotte, NC',
-        dates: '2020 — Present',
+        dates: '2023 — Present',
         bullets: [
-            'Built and managed a multi-service digital agency serving service businesses across the Southeast',
-            'Designed automated content systems producing 10x output in half the time; built custom CRM/pipeline systems (PostgreSQL, Supabase, React)',
-            'Coordinated real-time operations across 8+ AI agents and 20+ concurrent client accounts; developed automated performance dashboards'
+            'Run a fleet of 20+ AI agents on LogMem for research, content, sales operations and code, with a person approving anything that sends, spends, merges or deletes',
+            'Built madezmedia.com on Next.js 15, Clerk, Supabase and the Vercel AI SDK (Anthropic, OpenAI, Groq), with chat, voice agent, intake and lead-routing APIs',
+            'Built an AI voice receptionist for trade businesses, including a browser voice agent behind a server-side relay with rate limits and session caps',
+            'Built OwnerScout, a restaurant lead finder that searches Google Places, crawls each site to detect its ordering and delivery stack, and scores fit'
         ]
     },
     {
@@ -49,8 +83,7 @@ const experience = [
         location: 'Charlotte, NC',
         dates: '2024 — 2025',
         bullets: [
-            'Built an audio branding SaaS platform with 490+ TypeScript files, production-grade architecture',
-            'Implemented Zustand state management, auth/quota API middleware, SSE streaming, multi-agent voice with ElevenLabs'
+            'Audio branding SaaS in Next.js and TypeScript (~485 source files): Clerk auth, Supabase with 31 SQL migrations, ElevenLabs voice, Google GenAI, QStash jobs, ffmpeg audio processing'
         ]
     },
     {
@@ -59,18 +92,16 @@ const experience = [
         location: 'Charlotte, NC',
         dates: '2024 — 2025',
         bullets: [
-            'Architected an AI music influencer platform: character creation, music generation, voice, and video',
-            'Full-stack build across Next.js, React Query, Zustand, Tailwind CSS 4, Supabase, OpenAI, RunPod, Mux — 6 dev phases shipped'
+            'AI music influencer platform (~713 TypeScript files) on Next.js with the OpenAI Agents SDK, Whop payments, Upstash Redis and React Flow editors'
         ]
     },
     {
-        role: 'General Manager',
-        company: 'Crafty Crab Boardwalk INC',
-        location: 'Charlotte, NC',
-        dates: 'Apr 2018 — Apr 2019',
+        role: 'Technology Consultant',
+        company: 'Independent',
+        location: 'Washington, DC & Charlotte, NC',
+        dates: '2020 — 2024',
         bullets: [
-            'Managed full restaurant operations: staffing, scheduling, inventory, and P&L accountability',
-            'Oversaw daily high-volume service across kitchen, front-of-house, and delivery; recruited and managed 15–25 staff'
+            'Built web apps and e-commerce sites for small businesses'
         ]
     },
     {
@@ -79,8 +110,16 @@ const experience = [
         location: 'Charlotte, NC / Lake Wylie, SC',
         dates: '2019 — 2020',
         bullets: [
-            'Sales and business development for a $62M+ real estate investment education and services company',
-            'Generated and qualified leads, managed pipeline, and closed deals across multiple channels'
+            'Generated and qualified leads, managed pipeline and closed deals for a real estate investment education company'
+        ]
+    },
+    {
+        role: 'General Manager',
+        company: 'Crafty Crab Boardwalk INC',
+        location: 'Charlotte, NC',
+        dates: 'Apr 2018 — Apr 2019',
+        bullets: [
+            'Ran full restaurant operations with P&L accountability; recruited and managed 15–25 staff across kitchen, front-of-house and delivery'
         ]
     },
     {
@@ -89,24 +128,13 @@ const experience = [
         location: 'Charlotte, NC',
         dates: '2017 — 2020',
         bullets: [
-            'Provided digital marketing and social strategy consulting to local businesses',
-            'Built lead generation funnels and automated marketing systems'
-        ]
-    },
-    {
-        role: 'Technology Consultant',
-        company: 'Independent / Various Clients',
-        location: 'Washington, DC & Charlotte, NC',
-        dates: '2020 — 2024',
-        bullets: [
-            'Collaborated with DC government on technology and data management projects',
-            'Provided marketing analytics and automation consulting for 20+ clients; built custom web apps, e-commerce, and mobile apps'
+            'Digital marketing strategy, lead generation funnels and marketing automation for local businesses'
         ]
     }
 ];
 ---
 
-<Layout title="Michael Shaw | Resume — Operations & Systems Architect">
+<Layout title="Michael Shaw | Resume — AI Systems Engineer">
     <Navbar />
 
     <main class="pt-32 pb-24 bg-[var(--ms-ground)]">
@@ -125,28 +153,49 @@ const experience = [
             <div class="resume-header">
                 <div class="header-left">
                     <h1 class="resume-name">Michael Shaw</h1>
-                    <span class="resume-eyebrow">Operations &amp; Systems Architect</span>
+                    <span class="resume-eyebrow">AI Systems Engineer · Multi-agent systems, MCP, TypeScript</span>
                 </div>
                 <div class="header-right">
-                    <span>(202) 300-1442 · michael@madezmedia.com</span>
-                    <span>Charlotte, NC Area (Harrisburg) · mikeyshaw.work</span>
+                    <span>michael@madezmedia.com · Charlotte, NC (remote)</span>
+                    <span>mikeyshaw.work · github.com/madezmedia</span>
                     <span>linkedin.com/in/michael-shaw-clt</span>
                 </div>
             </div>
 
             <!-- Summary -->
             <p class="resume-summary">
-                Versatile operations leader and technologist with 20+ years spanning restaurant management, real estate sales, business development, and technology entrepreneurship. Proven record managing fast-paced operations, coordinating teams under pressure, and building systems that scale — from running a full-service restaurant, to founding 6 technology companies, to selling real estate. Looking to bring hustle, systems thinking, and a whatever-it-takes work ethic to a growing operation from Day 1.
+                Engineer and founder who builds and runs production AI agent systems. Creator of LogMem, an MIT-licensed shared memory layer for AI agents with 750+ commits, ~1,700 automated tests and CI on every pull request. I direct a team of AI coding agents (Claude Code, Codex, Cursor, OpenCode) and review, test and approve their pull requests by hand, so I know where model-written code breaks. Former restaurant general manager: I judge work by whether it holds up in production.
             </p>
 
             <!-- Core Competencies -->
             <div class="resume-section">
-                <span class="section-label">Core Competencies</span>
+                <span class="section-label">What I Do</span>
                 <div class="competency-grid">
                     {competencies.map((c) => (
                         <div class="competency-item">
                             <strong>{c.title}</strong>
                             <span>{c.desc}</span>
+                        </div>
+                    ))}
+                </div>
+            </div>
+
+            <!-- Open Source -->
+            <div class="resume-section">
+                <span class="section-label section-label--bordered">Open Source</span>
+                <div class="experience-list">
+                    {openSource.map((p) => (
+                        <div class="experience-item">
+                            <div class="experience-heading">
+                                <div class="experience-title-row">
+                                    <strong><a href={p.href} class="project-link" target="_blank" rel="noopener">{p.name}</a></strong>
+                                    <span class="experience-company">— {p.meta}</span>
+                                </div>
+                                <span class="experience-dates">{p.dates}</span>
+                            </div>
+                            <ul class="experience-bullets">
+                                {p.bullets.map((b) => <li>{b}</li>)}
+                            </ul>
                         </div>
                     ))}
                 </div>
@@ -195,20 +244,18 @@ const experience = [
                 <div class="footer-col">
                     <span class="section-label section-label--bordered">Technical Skills</span>
                     <div class="skills-list">
-                        <span><strong>Languages:</strong> JavaScript, TypeScript, Python, SQL, HTML/CSS</span>
-                        <span><strong>Frameworks:</strong> Next.js, React, Node.js, Astro, Tailwind CSS</span>
-                        <span><strong>Databases:</strong> PostgreSQL, Supabase, Prisma ORM, IndexedDB</span>
-                        <span><strong>AI/ML:</strong> OpenAI GPT-4, ElevenLabs, RunPod, Mux, FAL, custom agents</span>
-                        <span><strong>Cloud &amp; DevOps:</strong> Vercel, GitHub Actions, Docker, Supabase Cloud</span>
-                        <span><strong>Tools:</strong> Git/GitHub, QuickBooks, Slack, CRMs, Figma, Cal.com</span>
+                        <span><strong>Deep:</strong> TypeScript / JavaScript (ESM), Node.js, MCP, Redis, GitHub Actions, npm publishing, node:test, Playwright</span>
+                        <span><strong>Solid:</strong> Next.js, React, Astro, Supabase / PostgreSQL, Clerk, Vercel AI SDK, LLM APIs (Anthropic, OpenAI, Groq, Google), Vercel</span>
+                        <span><strong>Voice AI:</strong> Vapi, Retell, ElevenLabs, Twilio, Deepgram</span>
+                        <span><strong>Working:</strong> Python, FastAPI, pytest, Docker, Express, ffmpeg</span>
                     </div>
                 </div>
                 <div class="footer-col">
-                    <span class="section-label section-label--bordered">Key Projects</span>
+                    <span class="section-label section-label--bordered">Projects &amp; Writing</span>
                     <div class="skills-list">
-                        <span><strong>Mad EZ AI Fleet</strong> — Private multi-agent deployment system for local service businesses (live client engagements, 2026)</span>
-                        <span><strong>SonicBrand AI</strong> — Audio branding SaaS, 490+ TypeScript files in production</span>
-                        <span><strong>OwnerScout</strong> — Restaurant tech analysis tool, multi-tier caching (80–95% API cost cut)</span>
+                        <span><strong>LogMem</strong> — Shared memory for AI agents, live beta at logmem.si</span>
+                        <span><strong>Agent fleet</strong> — 20+ agents on LogMem running Mad EZ Media's research, content, sales ops and code</span>
+                        <span><strong>Writing</strong> — Medium, Apr 2026: Redis sorted sets for shared agent memory; running a self-organizing AI agent fleet</span>
                         <span class="footer-meta">mikeyshaw.work · github.com/madezmedia</span>
                     </div>
                 </div>
@@ -471,6 +518,16 @@ const experience = [
 
     .skills-list strong {
         color: var(--ms-text);
+    }
+
+    .project-link {
+        color: inherit;
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+    }
+    .project-link:hover {
+        opacity: 0.75;
     }
 
     .footer-meta {
