@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
 
 export interface BlogArticle {
-  category: "Agent Memory" | "AI Systems" | "Automation";
+  category: "Agent Memory" | "AI Systems" | "Automation" | "Operations";
   title: string;
   image: string;
   excerpt: string;
@@ -37,7 +37,9 @@ const FEATURED_POST: BlogArticle = {
   href: "https://medium.com/@madezmedia/i-gave-my-10-ai-agents-a-shared-brain-heres-why-how-and-whether-it-was-worth-it-943025021e5c",
 };
 
-const CATEGORIES = ["All", "Agent Memory", "AI Systems", "Automation"] as const;
+const CATEGORIES = ["All", "Agent Memory", "AI Systems", "Automation", "Operations"] as const;
+
+const isExternal = (href: string) => /^https?:\/\//.test(href);
 
 const POSTS: BlogArticle[] = [
   {
@@ -119,16 +121,14 @@ export function BlogBlock({
           </div>
 
           <a
-            href="https://medium.com/@madezmedia"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/blog"
             onClick={() =>
-              trackEvent("blog_profile_click", { platform: "Medium" })
+              trackEvent("blog_profile_click", { platform: "Blog" })
             }
             className="inline-flex min-h-[44px] items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[var(--ms-text)] underline decoration-[var(--ms-ember)] decoration-2 underline-offset-4 hover:text-[var(--ms-accent-text)]"
           >
-            All dispatches on Medium
-            <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            All dispatches on mikeyshaw.work
+            <ArrowRight className="size-3.5" aria-hidden="true" />
           </a>
         </div>
 
@@ -163,8 +163,8 @@ export function BlogBlock({
             >
               <a
                 href={featured.href}
-                target="_blank"
-                rel="noopener noreferrer"
+                target={isExternal(featured.href) ? "_blank" : undefined}
+                rel={isExternal(featured.href) ? "noopener noreferrer" : undefined}
                 onClick={() =>
                   trackEvent("blog_article_click", {
                     title: featured.title,
@@ -204,8 +204,8 @@ export function BlogBlock({
             <div className="pt-2">
               <a
                 href={featured.href}
-                target="_blank"
-                rel="noopener noreferrer"
+                target={isExternal(featured.href) ? "_blank" : undefined}
+                rel={isExternal(featured.href) ? "noopener noreferrer" : undefined}
                 onClick={() =>
                   trackEvent("blog_article_click", {
                     title: featured.title,
@@ -279,8 +279,8 @@ export function BlogBlock({
                 >
                   <a
                     href={post.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    target={isExternal(post.href) ? "_blank" : undefined}
+                    rel={isExternal(post.href) ? "noopener noreferrer" : undefined}
                     onClick={() =>
                       trackEvent("blog_article_click", {
                         title: post.title,
@@ -323,8 +323,8 @@ export function BlogBlock({
 
                 <a
                   href={post.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  target={isExternal(post.href) ? "_blank" : undefined}
+                  rel={isExternal(post.href) ? "noopener noreferrer" : undefined}
                   aria-label={`Read ${post.title}`}
                   onClick={() =>
                     trackEvent("blog_article_click", {

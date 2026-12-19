@@ -1,5 +1,36 @@
 ---
-import BlogBlock from './ui/blog-3.tsx';
+import { getCollection } from 'astro:content';
+import BlogBlock, { type BlogArticle } from './ui/blog-3.tsx';
+
+const entries = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const formatDate = (date: Date) =>
+	date.toLocaleDateString('en-US', {
+		year: 'numeric',
+		month: 'short',
+		day: 'numeric',
+		timeZone: 'UTC',
+	});
+
+const localPosts: BlogArticle[] = entries.map((entry) => ({
+	category: entry.data.category,
+	title: entry.data.title,
+	image: entry.data.coverImage,
+	excerpt: entry.data.description,
+	author: {
+		name: entry.data.author,
+		initials: 'MS',
+		avatar: '/images/mikey-shaw-studio.jpg',
+	},
+	date: formatDate(entry.data.pubDate),
+	readTime: entry.data.readingTime,
+	href: `/blog/${entry.slug}`,
+}));
+
+const featured = localPosts[0];
+const rest = localPosts.slice(1);
 ---
 
-<BlogBlock client:load />
+<BlogBlock client:load featured={featured} posts={rest.length > 0 ? rest : undefined} />
