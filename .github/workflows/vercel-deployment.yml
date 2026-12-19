@@ -31,12 +31,24 @@ jobs:
       - name: Build Project
         run: npm run build
 
+      - name: Check Vercel CLI credentials
+        id: vercel_auth
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -n "$VERCEL_TOKEN" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "VERCEL_TOKEN secret is not set; skipping CLI deploy."
+          fi
+
       - name: Install Vercel CLI
-        if: ${{ secrets.VERCEL_TOKEN != '' }}
+        if: steps.vercel_auth.outputs.enabled == 'true'
         run: npm install -g vercel
 
       - name: Deploy to Vercel
-        if: ${{ secrets.VERCEL_TOKEN != '' }}
+        if: steps.vercel_auth.outputs.enabled == 'true'
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
@@ -49,7 +61,7 @@ jobs:
           fi
 
       - name: Create GitHub Deployment
-        if: ${{ secrets.VERCEL_TOKEN != '' }}
+        if: steps.vercel_auth.outputs.enabled == 'true'
         uses: chrnorm/deployment-action@v2
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
