@@ -10,6 +10,8 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build && node scripts/fix-vercel-runtime.mjs",
+    "lint": "node scripts/lint.mjs",
+    "test": "npm run build && node --test tests/portfolio-smoke.test.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

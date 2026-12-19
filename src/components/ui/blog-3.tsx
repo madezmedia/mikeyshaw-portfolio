@@ -28,7 +28,7 @@ const FEATURED_POST: BlogArticle = {
   category: "Agent Memory",
   title:
     "I Gave My 10 AI Agents a Shared Brain. Here's Why, How, and Whether It Was Worth It.",
-  image: "/images/mad_ez_media_mock.png",
+  image: "/images/blog/shared-brain.webp",
   excerpt:
     "For six months, multi-agent coordination was a mess. Here is why Postgres, Notion, and graph frameworks broke down for shared agent memory, and how Redis Sorted Sets solved it.",
   author: MIKEY_AUTHOR,
@@ -44,7 +44,7 @@ const POSTS: BlogArticle[] = [
     category: "Agent Memory",
     title:
       "How We Built a Self-Organizing AI Fleet That Learns From Its Mistakes",
-    image: "/images/ez_influencer_360.png",
+    image: "/images/blog/self-organizing-fleet.webp",
     excerpt:
       "A deep dive into the memory protocol that evolved into LogMem, synchronizing durable context, live state, and append-only event timelines across independent agent fleets.",
     author: MIKEY_AUTHOR,
@@ -55,7 +55,7 @@ const POSTS: BlogArticle[] = [
   {
     category: "AI Systems",
     title: "Unlocking Hidden Insights: How AI Is Changing Operational Data Analytics",
-    image: "/images/favor-ai-preview.png",
+    image: "/images/blog/operational-analytics.webp",
     excerpt:
       "Turning messy operational logs, call transcripts, and CRM trails into clear daily decisions without drowning founders in dashboards.",
     author: MIKEY_AUTHOR,
@@ -67,7 +67,7 @@ const POSTS: BlogArticle[] = [
     category: "Automation",
     title:
       "Practical Patterns for Automated Social & Content Pipelines With Human Sign-Off",
-    image: "/images/folana_episode_251.png",
+    image: "/images/blog/automated-content-pipelines.webp",
     excerpt:
       "Connecting LLM drafting, structured webhooks, and review gates so content ships on schedule while a human still owns every published word.",
     author: MIKEY_AUTHOR,
@@ -187,6 +187,7 @@ export function BlogBlock({
                 <AvatarImage
                   src={featured.author.avatar}
                   alt={featured.author.name}
+                  className="object-cover object-top"
                 />
                 <AvatarFallback>{featured.author.initials}</AvatarFallback>
               </Avatar>
@@ -306,6 +307,7 @@ export function BlogBlock({
                     <AvatarImage
                       src={post.author.avatar}
                       alt={post.author.name}
+                      className="object-cover object-top"
                     />
                     <AvatarFallback>{post.author.initials}</AvatarFallback>
                   </Avatar>

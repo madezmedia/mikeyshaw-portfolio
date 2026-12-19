@@ -38,7 +38,7 @@ function HoverThumbnail() {
       <img
         src="/images/mikey-shaw-studio.jpg"
         alt="Mikey Shaw"
-        className="pointer-events-none size-full object-cover"
+        className="pointer-events-none size-full object-cover object-top"
       />
     </span>
   );

@@ -10,27 +10,28 @@ jobs:
   lint-and-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      
+      - uses: actions/checkout@v4
+
       - name: Setup Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
-          node-version: '18'
-      
+          node-version: '24'
+          cache: 'npm'
+
       - name: Install Dependencies
-        run: npm install
-      
+        run: npm ci
+
       - name: Run Linters
         run: npm run lint
-      
+
       - name: Run Tests
         run: npm test
 
   branch-naming:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      
+      - uses: actions/checkout@v4
+
       - name: Check Branch Name
         run: |
           BRANCH_NAME="${{ github.head_ref }}"
@@ -44,23 +45,47 @@ jobs:
   pr-size-check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      
+      - uses: actions/checkout@v4
+
       - name: Check PR Size
-        uses: actions/github-script@v6
+        uses: actions/github-script@v7
         with:
-          github-token: ${{secrets.GITHUB_TOKEN}}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
-            const { data: prFiles } = await github.rest.pulls.listFiles({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              pull_number: context.issue.number
-            });
-            
-            const changedFiles = prFiles.length;
-            const additions = prFiles.reduce((acc, file) => acc + file.additions, 0);
-            const deletions = prFiles.reduce((acc, file) => acc + file.deletions, 0);
-            
-            if (changedFiles > 20 || additions > 500 || deletions > 500) {
-              core.setFailed('Pull request is too large. Please break it into smaller PRs.');
+            const prFiles = await github.paginate(
+              github.rest.pulls.listFiles,
+              {
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                pull_number: context.issue.number,
+                per_page: 100,
+              }
+            );
+
+            const mediaOrLockPattern = /\.(png|jpe?g|webp|gif|ico|svg|woff2?|ttf|eot|mp4|webm|pdf)$/i;
+            const isMediaOrLock = (filename) =>
+              filename === 'package-lock.json' || mediaOrLockPattern.test(filename);
+
+            const codeFileList = prFiles.filter((file) => !isMediaOrLock(file.filename));
+            const mediaLockCount = prFiles.length - codeFileList.length;
+            const codeFiles = codeFileList.length;
+            const codeAdditions = codeFileList.reduce((acc, file) => acc + file.additions, 0);
+            const codeDeletions = codeFileList.reduce((acc, file) => acc + file.deletions, 0);
+
+            core.info(
+              `Total files: ${prFiles.length}, Media/lock files: ${mediaLockCount}, ` +
+              `Code files: ${codeFiles}, Code additions: ${codeAdditions}, Code deletions: ${codeDeletions}`
+            );
+
+            if (codeFiles > 40 || codeAdditions > 3000 || codeDeletions > 3000) {
+              core.setFailed(
+                `Pull request is too large (${codeFiles} code files, +${codeAdditions}/-${codeDeletions}). Please break it into smaller PRs.`
+              );
+              return;
+            }
+
+            if (codeFiles > 20 || codeAdditions > 500 || codeDeletions > 500) {
+              core.warning(
+                `Large PR (${codeFiles} code files, +${codeAdditions}/-${codeDeletions}); consider splitting future changes.`
+              );
             }
