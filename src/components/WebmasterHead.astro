@@ -12,6 +12,9 @@ export interface Props {
 	ogImage: string;
 	canonicalPath?: string;
 	noindex?: boolean;
+	ogType?: 'website' | 'article';
+	publishedTime?: string;
+	modifiedTime?: string;
 	jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -25,6 +28,9 @@ const {
 	ogImage,
 	canonicalPath,
 	noindex = false,
+	ogType = 'website',
+	publishedTime,
+	modifiedTime,
 	jsonLd,
 } = Astro.props;
 
@@ -113,6 +119,7 @@ const allSchemas = [...baseSchemas, ...extraSchemas];
 <!-- Canonical & Robots -->
 <link rel="canonical" href={canonicalUrl} />
 <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+<link rel="alternate" type="application/rss+xml" title="Mikey Shaw Blog RSS" href="/rss.xml" />
 <link rel="manifest" href="/site.webmanifest" />
 <meta
 	name="robots"
@@ -129,7 +136,14 @@ const allSchemas = [...baseSchemas, ...extraSchemas];
 <!-- Open Graph / Social Media -->
 <meta property="og:site_name" content="Mikey Shaw" />
 <meta property="og:locale" content="en_US" />
-<meta property="og:type" content="website" />
+<meta property="og:type" content={ogType} />
+{ogType === 'article' && publishedTime && (
+	<meta property="article:published_time" content={publishedTime} />
+)}
+{ogType === 'article' && modifiedTime && (
+	<meta property="article:modified_time" content={modifiedTime} />
+)}
+{ogType === 'article' && <meta property="article:author" content={author} />}
 <meta property="og:url" content={canonicalUrl} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />

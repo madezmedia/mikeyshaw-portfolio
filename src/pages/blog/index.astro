@@ -1,0 +1,399 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+
+export const prerender = true;
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const featuredPost = posts.find((post) => post.data.featured) ?? posts[0];
+const categories = ['All', ...Array.from(new Set(posts.map((post) => post.data.category)))];
+
+const formatDate = (date: Date) =>
+	date.toLocaleDateString('en-US', {
+		year: 'numeric',
+		month: 'short',
+		day: 'numeric',
+		timeZone: 'UTC',
+	});
+
+const blogJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'Blog',
+	'@id': 'https://mikeyshaw.work/blog#blog',
+	name: 'Mikey Shaw | Field Notes & Systems Dispatches',
+	description:
+		'Architecture notes on multi-agent shared memory, Voice AI guardrails, and production automation from Mikey Shaw.',
+	url: 'https://mikeyshaw.work/blog',
+	author: { '@id': 'https://mikeyshaw.work/#person' },
+	publisher: { '@id': 'https://mikeyshaw.work/#person' },
+	blogPost: posts.map((post) => ({
+		'@type': 'BlogPosting',
+		headline: post.data.title,
+		description: post.data.description,
+		url: `https://mikeyshaw.work/blog/${post.slug}`,
+		datePublished: post.data.pubDate.toISOString(),
+		dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
+		author: { '@id': 'https://mikeyshaw.work/#person' },
+	})),
+};
+---
+
+<Layout
+	title="Blog | Mikey Shaw — Field Notes on Multi-Agent Systems & AI Operations"
+	description="First-party engineering notes on shared agent memory, Voice AI guardrails, and production automation from Mikey Shaw."
+	canonicalPath="/blog"
+	jsonLd={blogJsonLd}
+>
+	<Navbar />
+
+	<main class="ms-blog-page">
+		<div class="ms-blog-shell">
+			<header class="ms-blog-hero">
+				<div class="ms-blog-eyebrow-row">
+					<span class="ms-blog-eyebrow">Field Notes &amp; Dispatches</span>
+					<a class="ms-blog-rss" href="/rss.xml">RSS Feed</a>
+				</div>
+				<h1 class="ms-blog-title">
+					Notes from running real <em>systems.</em>
+				</h1>
+				<p class="ms-blog-lead">
+					Architecture notes, shared memory patterns, and production guardrails from the multi-agent fleets and voice systems we run in Charlotte, NC.
+				</p>
+			</header>
+
+			{featuredPost && (
+				<article class="ms-blog-featured">
+					<a class="ms-blog-featured__media" href={`/blog/${featuredPost.slug}`}>
+						<img
+							src={featuredPost.data.coverImage}
+							alt={featuredPost.data.coverAlt ?? featuredPost.data.title}
+							loading="eager"
+						/>
+					</a>
+					<div class="ms-blog-featured__body">
+						<div class="ms-blog-meta">
+							<span class="ms-blog-badge">{featuredPost.data.category}</span>
+							<time datetime={featuredPost.data.pubDate.toISOString()}>
+								{formatDate(featuredPost.data.pubDate)}
+							</time>
+							<span>{featuredPost.data.readingTime}</span>
+						</div>
+						<h2 class="ms-blog-featured__title">
+							<a href={`/blog/${featuredPost.slug}`}>{featuredPost.data.title}</a>
+						</h2>
+						<p class="ms-blog-featured__desc">{featuredPost.data.description}</p>
+						<div class="ms-blog-featured__cta">
+							<a class="ms-btn" href={`/blog/${featuredPost.slug}`}>Read Dispatch</a>
+						</div>
+					</div>
+				</article>
+			)}
+
+			<div class="ms-blog-filters" role="group" aria-label="Filter posts by category">
+				{categories.map((category, idx) => (
+					<button
+						type="button"
+						class:list={['ms-blog-filter', { 'is-active': idx === 0 }]}
+						data-blog-filter={category}
+						aria-pressed={idx === 0 ? 'true' : 'false'}
+					>
+						{category}
+					</button>
+				))}
+			</div>
+
+			<section class="ms-blog-grid" aria-label="All dispatches">
+				{posts.map((post) => (
+					<article class="ms-blog-card" data-blog-category={post.data.category}>
+						<a class="ms-blog-card__media" href={`/blog/${post.slug}`}>
+							<img
+								src={post.data.coverImage}
+								alt={post.data.coverAlt ?? post.data.title}
+								loading="lazy"
+							/>
+						</a>
+						<div class="ms-blog-card__body">
+							<div class="ms-blog-meta">
+								<span class="ms-blog-cat">{post.data.category}</span>
+								<time datetime={post.data.pubDate.toISOString()}>
+									{formatDate(post.data.pubDate)}
+								</time>
+								<span>{post.data.readingTime}</span>
+							</div>
+							<h2 class="ms-blog-card__title">
+								<a href={`/blog/${post.slug}`}>{post.data.title}</a>
+							</h2>
+							<p class="ms-blog-card__desc">{post.data.description}</p>
+							<a class="ms-blog-card__link" href={`/blog/${post.slug}`}>
+								Read article
+							</a>
+						</div>
+					</article>
+				))}
+			</section>
+		</div>
+	</main>
+
+	<Footer />
+</Layout>
+
+<script>
+	function initBlogFilter() {
+		const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-blog-filter]'));
+		const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-blog-category]'));
+		if (!buttons.length || !cards.length) return;
+
+		buttons.forEach((btn) => {
+			btn.addEventListener('click', () => {
+				const selected = btn.dataset.blogFilter || 'All';
+				buttons.forEach((b) => {
+					const active = b === btn;
+					b.classList.toggle('is-active', active);
+					b.setAttribute('aria-pressed', String(active));
+				});
+				cards.forEach((card) => {
+					const match = selected === 'All' || card.dataset.blogCategory === selected;
+					card.hidden = !match;
+				});
+			});
+		});
+	}
+
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', initBlogFilter);
+	} else {
+		initBlogFilter();
+	}
+	document.addEventListener('astro:page-load', initBlogFilter);
+</script>
+
+<style>
+	.ms-blog-page {
+		padding: 120px 20px 88px;
+		background: var(--ms-ground);
+		color: var(--ms-text);
+		min-height: 75vh;
+	}
+	.ms-blog-shell {
+		max-width: 1180px;
+		margin: 0 auto;
+	}
+	.ms-blog-hero {
+		margin-bottom: 48px;
+		border-bottom: 1px solid var(--ms-border);
+		padding-bottom: 32px;
+	}
+	.ms-blog-eyebrow-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		margin-bottom: 14px;
+	}
+	.ms-blog-eyebrow,
+	.ms-blog-rss {
+		font: 700 0.75rem/1.4 var(--ms-font-mono);
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+	}
+	.ms-blog-eyebrow {
+		color: var(--ms-accent-text);
+	}
+	.ms-blog-rss {
+		color: var(--ms-text);
+		text-decoration: underline;
+		text-decoration-color: var(--ms-ember);
+		text-underline-offset: 4px;
+		min-height: var(--ms-tap);
+		display: inline-flex;
+		align-items: center;
+	}
+	.ms-blog-title {
+		font: 900 clamp(2.4rem, 5.5vw, 4rem)/1.04 var(--ms-font-head);
+		letter-spacing: -0.02em;
+		margin: 0 0 16px;
+	}
+	.ms-blog-title em {
+		font-style: italic;
+		color: var(--ms-accent-text);
+	}
+	.ms-blog-lead {
+		max-width: 64ch;
+		margin: 0;
+		font: 500 1.0625rem/1.65 var(--ms-font-body);
+		color: var(--ms-muted);
+	}
+	.ms-blog-featured {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 0;
+		margin-bottom: 40px;
+		border: 1px solid var(--ms-border);
+		border-radius: var(--ms-r-card);
+		overflow: hidden;
+		background: var(--ms-surface);
+	}
+	@media (min-width: 860px) {
+		.ms-blog-featured {
+			grid-template-columns: 1.05fr 1fr;
+		}
+	}
+	.ms-blog-featured__media {
+		display: block;
+		aspect-ratio: 16 / 10;
+		background: var(--ms-inverse-bg);
+		overflow: hidden;
+	}
+	@media (min-width: 860px) {
+		.ms-blog-featured__media {
+			aspect-ratio: auto;
+			min-height: 100%;
+		}
+	}
+	.ms-blog-featured__media img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+	.ms-blog-featured__body {
+		padding: 28px;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: 14px;
+	}
+	@media (min-width: 860px) {
+		.ms-blog-featured__body {
+			padding: 40px;
+		}
+	}
+	.ms-blog-meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 12px;
+		font: 700 0.72rem/1.4 var(--ms-font-mono);
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--ms-muted);
+	}
+	.ms-blog-badge {
+		background: var(--ms-ember);
+		color: var(--ms-ink);
+		padding: 4px 10px;
+		border-radius: var(--ms-r-pill);
+	}
+	.ms-blog-cat {
+		color: var(--ms-accent-text);
+	}
+	.ms-blog-featured__title {
+		margin: 0;
+		font: 900 clamp(1.5rem, 3vw, 2.15rem)/1.15 var(--ms-font-head);
+	}
+	.ms-blog-featured__title a,
+	.ms-blog-card__title a {
+		color: inherit;
+		text-decoration: none;
+	}
+	.ms-blog-featured__title a:hover,
+	.ms-blog-card__title a:hover {
+		color: var(--ms-accent-text);
+	}
+	.ms-blog-featured__desc,
+	.ms-blog-card__desc {
+		margin: 0;
+		font: 500 0.975rem/1.65 var(--ms-font-body);
+		color: var(--ms-muted);
+	}
+	.ms-blog-featured__cta {
+		padding-top: 6px;
+	}
+	.ms-blog-filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin-bottom: 28px;
+	}
+	.ms-blog-filter {
+		min-height: var(--ms-tap);
+		padding: 0 16px;
+		border-radius: var(--ms-r-pill);
+		border: 1px solid var(--ms-border);
+		background: var(--ms-ground);
+		color: var(--ms-muted);
+		font: 700 0.72rem/1 var(--ms-font-mono);
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		cursor: pointer;
+	}
+	.ms-blog-filter.is-active,
+	.ms-blog-filter:hover {
+		border-color: var(--ms-ember);
+		color: var(--ms-text);
+	}
+	.ms-blog-filter.is-active {
+		background: var(--ms-ember);
+		color: var(--ms-ink);
+	}
+	.ms-blog-grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 24px;
+	}
+	@media (min-width: 760px) {
+		.ms-blog-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	.ms-blog-card {
+		display: flex;
+		flex-direction: column;
+		border: 1px solid var(--ms-border);
+		border-radius: var(--ms-r-card);
+		overflow: hidden;
+		background: var(--ms-ground);
+	}
+	.ms-blog-card[hidden] {
+		display: none;
+	}
+	.ms-blog-card__media {
+		display: block;
+		aspect-ratio: 16 / 9;
+		background: var(--ms-surface);
+		overflow: hidden;
+	}
+	.ms-blog-card__media img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+	.ms-blog-card__body {
+		padding: 24px;
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		flex: 1;
+	}
+	.ms-blog-card__title {
+		margin: 0;
+		font: 900 1.35rem/1.22 var(--ms-font-head);
+	}
+	.ms-blog-card__link {
+		margin-top: auto;
+		padding-top: 8px;
+		font: 700 0.75rem/1.4 var(--ms-font-mono);
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--ms-accent-text);
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+</style>
