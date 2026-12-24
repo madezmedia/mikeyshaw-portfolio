@@ -17,6 +17,9 @@ export interface Props {
 	ogImage?: string;
 	canonicalPath?: string;
 	noindex?: boolean;
+	ogType?: 'website' | 'article';
+	publishedTime?: string;
+	modifiedTime?: string;
 	jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -38,6 +41,9 @@ const {
 	ogImage = "/images/og/mikeyshaw-og.jpg",
 	canonicalPath,
 	noindex = false,
+	ogType = 'website',
+	publishedTime,
+	modifiedTime,
 	jsonLd,
 } = Astro.props;
 
@@ -100,6 +106,9 @@ const gtmId = (import.meta.env.PUBLIC_GTM_ID || '').trim();
 			ogImage={ogImage}
 			canonicalPath={canonicalPath}
 			noindex={noindex}
+			ogType={ogType}
+			publishedTime={publishedTime}
+			modifiedTime={modifiedTime}
 			jsonLd={jsonLd}
 		/>
 
